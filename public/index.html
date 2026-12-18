@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("pyoop_color_scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>PyMon OOP Quest — Aprende POO en Python 3 jugando</title>
+
+  <!-- PyScript 2026.7.3 (CDN oficial, biblioteca estándar sin paquetes pesados) -->
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Ir al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <!-- Emblema Poké-Python SVG -->
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path d="M4 16h24" stroke="#0f172a" stroke-width="2.6"/>
+            <circle cx="16" cy="16" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2.4"/>
+            <circle cx="16" cy="16" r="2.1" fill="#2563eb"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-title"><strong>PyMon OOP Quest</strong></p>
+          <p class="brand-subtitle">Aventura de Programación Orientada a Objetos en Python 3</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <span id="runtime-pill" class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="runtime-status-text">Cargando PyScript y Python...</span>
+        </span>
+        <span id="server-pill" class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <circle cx="12" cy="20" r="1"/>
+          </svg>
+          <span id="server-status-text">Conectando en vivo...</span>
+        </span>
+        <span id="security-pill" class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span id="security-status-text">Modo seguro: en espera</span>
+        </span>
+        <button type="button" id="btn-theme" class="btn">
+          <span class="theme-opt-dark">
+            <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span>Oscuro</span>
+          </span>
+          <span class="theme-opt-light">
+            <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span>Claro</span>
+          </span>
+        </button>
+        <button type="button" id="btn-cheatsheet" class="btn" command="show-modal" commandfor="cheatsheet-dialog">
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          Guía
+        </button>
+        <button type="button" id="btn-history" class="btn" disabled>
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+            <path d="M3 12a9 3 0 0 0 18 0"/>
+          </svg>
+          Historial
+        </button>
+        <button type="button" id="btn-switch-player" class="btn btn-accent-red" disabled>
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          Cambiar entrenador
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="loading-banner" class="loading-overlay" aria-label="Estado de inicialización">
+    <div class="loading-progress-wrap">
+      <strong id="loading-title">Cargando Liga PyMon OOP en tu navegador ...</strong>
+      <span id="loading-detail" class="field-hint">Tus clases y objetos se ejecutan localmente mientras el ranking se sincroniza en tiempo real.</span>
+      <progress id="loading-progress" aria-label="Progreso de carga del entorno Python"></progress>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <main id="main-content" tabindex="-1">
+      <!-- Banner RPG + Panel de progreso -->
+      <section class="card adventure-banner-card" aria-labelledby="progress-heading">
+        <img
+          src="/assets/oop-banner.jpg"
+          alt="Mapa ilustrado estilo aventura RPG con tres regiones: Entrenador Novato, Líder de Gimnasio y Campeón POO"
+          width="520"
+          height="292"
+          decoding="async"
+          class="adventure-banner-img"
+        />
+
+        <div class="progress-card">
+          <div class="player-banner">
+            <div class="player-meta">
+              <h1 id="progress-heading" style="margin:0; font-size:1.15rem;">
+                Entrenador: <span id="active-player-name">Sin registrar</span>
+              </h1>
+              <span id="active-session-badge" class="badge">Sesión: —</span>
+              <span id="total-score-badge" class="badge badge-primary">Total: 0 / 3000 pts</span>
+            </div>
+            <div class="player-meta">
+              <span id="streak-badge" class="badge badge-streak">Racha sin pistas: 0 / 5</span>
+              <span id="stats-badge" class="badge">Aciertos: 0 · Errores: 0</span>
+            </div>
+          </div>
+
+          <div class="levels-grid" aria-label="Progreso por niveles POO">
+            <div id="lvl-card-1" class="level-step active">
+              <div class="level-step-head">
+                <span class="level-name-wrap">
+                  <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22v-9"/>
+                    <path d="M12 13c0-4.5 3.5-7 7-7 0 4.5-3 7-7 7Z"/>
+                    <path d="M12 16c0-4-3-6.5-6.5-6.5 0 4 2.5 6.5 6.5 6.5Z"/>
+                  </svg>
+                  1. Novato
+                </span>
+                <span id="lvl-score-1">0 / 1000</span>
+              </div>
+              <div class="level-meter-track">
+                <div id="lvl-bar-1" class="level-meter-fill"></div>
+              </div>
+            </div>
+
+            <div id="lvl-card-2" class="level-step">
+              <div class="level-step-head">
+                <span class="level-name-wrap">
+                  <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                  2. Líder
+                </span>
+                <span id="lvl-score-2">0 / 1000</span>
+              </div>
+              <div class="level-meter-track">
+                <div id="lvl-bar-2" class="level-meter-fill"></div>
+              </div>
+            </div>
+
+            <div id="lvl-card-3" class="level-step">
+              <div class="level-step-head">
+                <span class="level-name-wrap">
+                  <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m2 8 4.5 4L12 5l5.5 7L22 8l-2 11H4L2 8Z"/>
+                  </svg>
+                  3. Campeón
+                </span>
+                <span id="lvl-score-3">0 / 1000</span>
+              </div>
+              <div class="level-meter-track">
+                <div id="lvl-bar-3" class="level-meter-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tarjeta del reto activo -->
+      <section class="card challenge-card" aria-labelledby="challenge-heading">
+        <div class="challenge-header">
+          <div>
+            <div class="player-meta">
+              <span id="challenge-level-badge" class="badge badge-primary">Nivel 1 · Novato</span>
+              <span id="challenge-type-badge" class="badge">
+                <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>
+                </svg>
+                <span id="challenge-type-text">Reto POO</span>
+              </span>
+              <span id="challenge-points-badge" class="badge badge-success">+0 pts</span>
+              <span id="challenge-recovery-badge" class="badge badge-warning" hidden>Reto de recuperación</span>
+            </div>
+            <h2 id="challenge-heading" class="challenge-title">Registra un entrenador para comenzar</h2>
+          </div>
+          <span id="challenge-progress-text" class="badge">Reto 0 / 20</span>
+        </div>
+
+        <p id="challenge-prompt" class="challenge-prompt">
+          Cuando termine de cargar PyScript, ingresa tu nombre para iniciar la Liga PyMon OOP en pantalla completa.
+        </p>
+
+        <div id="global-security-notice" class="security-notice" role="status" aria-live="polite" hidden></div>
+
+        <div id="tables-container" class="tables-grid" hidden></div>
+
+        <div id="hint-box" class="hint-box" hidden></div>
+
+        <form id="answer-form" class="answer-form" hidden>
+          <div id="mcq-container" hidden>
+            <fieldset class="mcq-fieldset">
+              <legend id="mcq-legend">Selecciona la respuesta correcta</legend>
+              <div id="mcq-options-list" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+            </fieldset>
+          </div>
+
+          <div id="code-container" class="field-group" hidden>
+            <label for="code-input">Tu diseño orientado a objetos en Python 3</label>
+            <p id="code-help" class="field-hint">
+              Implementa las clases, métodos o decoradores solicitados. Atajo: <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Copiar y pegar están deshabilitados en el editor.
+            </p>
+            <textarea
+              id="code-input"
+              name="code_input"
+              class="code-textarea"
+              spellcheck="false"
+              autocorrect="off"
+              autocapitalize="none"
+              aria-describedby="code-help"
+              placeholder="Escribe aquí tu código POO en Python..."
+            ></textarea>
+            <p id="editor-security-msg" class="security-notice" role="status" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn btn-primary">
+              <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              Comprobar respuesta
+            </button>
+            <button type="button" id="btn-hint" class="btn btn-hint">
+              <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/>
+              </svg>
+              Pedir pista (−35 pts)
+            </button>
+            <button type="button" id="btn-next" class="btn btn-success" title="Avanzar al siguiente reto (no podrás volver a este reto)">
+              Siguiente reto
+              <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button type="button" id="btn-finish-game" class="btn btn-accent-red">
+              <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+              Terminar el Juego
+            </button>
+          </div>
+        </form>
+
+        <div id="feedback-region" aria-live="polite">
+          <div id="feedback-box" class="feedback-box" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sidebar Ranking compartido en tiempo real -->
+    <aside class="card ranking-sidebar" aria-label="Ranking compartido de entrenadores">
+      <div id="timer-pill" class="timer-pill" role="timer" aria-label="Tiempo restante de la partida">
+        <span class="timer-label">
+          <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15 14"/>
+          </svg>
+          Tiempo restante
+        </span>
+        <span id="timer-text" class="timer-value">--:--</span>
+      </div>
+      <div class="sidebar-head">
+        <h2>
+          <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+          Liga en vivo
+        </h2>
+        <span id="ranking-count-badge" class="badge">0 entrenadores</span>
+      </div>
+      <p class="field-hint" style="margin:0;">
+        Ranking sincronizado en tiempo real con SQLite (máx. 3000 pts).
+      </p>
+
+      <ol id="ranking-list" class="ranking-list" aria-live="polite">
+        <li class="ranking-item">
+          <span class="rank-pos">—</span>
+          <span class="rank-avatar" style="background:#ef4444;" aria-hidden="true">OO</span>
+          <span class="rank-player">
+            <span class="rank-name">Aún no hay registros</span>
+            <span class="rank-meta">Inicia sesión para aparecer aquí</span>
+          </span>
+          <span class="rank-score">0 pts</span>
+        </li>
+      </ol>
+
+      <div class="db-meta-box">
+        <strong>Reglas de puntuación y rachas</strong>
+        <span>• Opción múltiple: <strong>+50 pts</strong></span>
+        <span>• Código Python POO: <strong>+100 pts</strong></span>
+        <span>• Respuesta incorrecta: <strong>−25 pts</strong> (mín. 0)</span>
+        <span>• Pista: <strong>−35 pts</strong> · Meta por nivel: <strong>1000 pts</strong></span>
+        <span hidden>• Racha de <strong>5 sin pistas</strong> o subir de nivel: <strong>¡Celebración PyMon!</strong></span>
+        <span id="grade-scale-rule" hidden>• Nota Chile (60% exigencia): <strong>1.0 a 7.0</strong> (4.0 en 1200 pts · 7.0 desde 2000 pts)</span>
+        <span id="selftest-status">Retos verificados: <strong>pendiente</strong></span> 
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal 1: Registro / Nueva sesión de entrenador -->
+  <dialog id="player-dialog" aria-labelledby="player-dialog-title">
+    <div class="dialog-head">
+      <h1 id="player-dialog-title">
+        <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Únete a PyMon OOP Quest
+      </h1>
+    </div>
+    <form id="player-form" class="dialog-body" novalidate>
+      <div class="dialog-hero">
+        <img
+          src="/assets/python-mascot.jpg"
+          alt="Mascota python-mascot con gafas de programador frente a una laptop"
+          width="120"
+          height="120"
+          decoding="async"
+          class="dialog-hero-img"
+        />
+        <p style="margin:0;">
+          Ingresa tu nombre de entrenador para conquistar los <strong>3 niveles de POO en Python</strong> (20 retos por nivel, meta <strong>1000 pts/nivel</strong>). ¡Encadena <strong>5 aciertos sin pistas</strong> o sube de nivel para desbloquear celebraciones especiales!
+        </p>
+      </div>
+
+      <div class="field-group">
+        <label for="player-name-input">Nombre y apellido <span aria-hidden="true">*</span></label>
+        <span id="player-name-help" class="field-hint">Entre 2 y 30 caracteres.</span>
+        <input
+          type="text"
+          id="player-name-input"
+          name="player_name"
+          class="text-input"
+          required
+          minlength="2"
+          maxlength="30"
+          autocomplete="nickname"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="go"
+          aria-describedby="player-name-help"
+          aria-invalid="false"
+          data-error="player-name-error"
+          autofocus
+        />
+        <div id="player-name-error" class="error-msg"></div>
+      </div>
+      <div class="dialog-foot" style="padding:0; border:0;">
+        <button type="button" id="btn-cancel-player" class="btn" hidden>Cancelar</button>
+        <button type="submit" id="btn-start-session" class="btn btn-primary">Comenzar aventura</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal 2: Historial SQLite compartido (sin reinicio para jugadores) -->
+  <dialog id="history-dialog" closedby="any" aria-labelledby="history-dialog-title">
+    <div class="dialog-head">
+      <h1 id="history-dialog-title">
+        <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <ellipse cx="12" cy="5" rx="9" ry="3"/>
+          <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+        </svg>
+        Historial compartido (SQLite)
+      </h1>
+      <button type="button" class="btn" command="close" commandfor="history-dialog" aria-label="Cerrar historial">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin:0;" class="field-hint">
+        Registros reales almacenados en <code>data/python_oop_quest.sqlite</code> en el servidor Node.js.
+      </p>
+      <div tabindex="0" role="region" aria-label="Tabla de historial de sesiones SQLite" class="table-wrapper">
+        <table class="df-table">
+          <caption>Sesiones compartidas registradas en SQLite</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Sesión</th>
+              <th scope="col">Entrenador</th>
+              <th scope="col">Nivel</th>
+              <th scope="col">Puntaje</th>
+              <th scope="col">Nota</th>
+              <th scope="col">Aciertos/Err</th>
+              <th scope="col">Alertas</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <a href="/api/export.sqlite" download="python_oop_quest_compartido.sqlite" class="btn">
+        <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Descargar .sqlite
+      </a>
+      <button type="button" class="btn btn-primary" command="close" commandfor="history-dialog">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Guía rápida de POO en Python 3 -->
+  <dialog id="cheatsheet-dialog" closedby="any" aria-labelledby="cheatsheet-dialog-title">
+    <div class="dialog-head">
+      <h1 id="cheatsheet-dialog-title">
+        <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+        Guía rápida de POO en Python 3
+      </h1>
+      <button type="button" class="btn" command="close" commandfor="cheatsheet-dialog" aria-label="Cerrar guía">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <div class="cheatsheet-grid">
+        <section class="cheat-block">
+          <h2>1. Entrenador Novato</h2>
+          <ul>
+            <li><code>class Criatura:</code> y <code>def __init__(self, ...):</code></li>
+            <li><code>self.attr</code> (instancia) vs atributo de clase</li>
+            <li>Listas independientes: <code>self.items = []</code> en <code>__init__</code></li>
+            <li><code>__str__(self)</code> para <code>str(obj)</code></li>
+            <li><code>isinstance(obj, Clase)</code> e identidad <code>is</code></li>
+          </ul>
+        </section>
+        <section class="cheat-block">
+          <h2>2. Líder de Gimnasio</h2>
+          <ul>
+            <li><code>@property</code> y <code>@prop.setter</code></li>
+            <li><code>@classmethod</code> (<code>cls</code>) vs <code>@staticmethod</code></li>
+            <li>Herencia, <code>super().__init__(...)</code> y sobreescritura</li>
+            <li>Polimorfismo / <em>duck typing</em> y composición</li>
+            <li>Dunders: <code>__repr__</code>, <code>__len__</code>, <code>__contains__</code>, <code>__eq__</code>, <code>__lt__</code>, <code>__add__</code></li>
+            <li>Atributos privados <code>self.__clave</code> y excepciones propias</li>
+          </ul>
+        </section>
+        <section class="cheat-block">
+          <h2>3. Campeón POO</h2>
+          <ul>
+            <li><code>abc.ABC</code> + <code>@abstractmethod</code></li>
+            <li>Mixins, herencia múltiple cooperativa y MRO C3</li>
+            <li><code>@dataclass(frozen=True, order=True)</code>, <code>__post_init__</code>, <code>field</code></li>
+            <li><code>__slots__</code>, iteradores <code>__iter__</code>/<code>__next__</code>, <code>__call__</code></li>
+            <li>Descriptores (<code>__get__</code>, <code>__set__</code>), <code>__enter__</code>/<code>__exit__</code>, <code>__new__</code></li>
+            <li>Patrones: Singleton, Factory, Strategy, Observer (LSP)</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 4: Celebración animada sobre la pantalla con python-mascot -->
+  <dialog id="mascot-celebration-dialog" class="mascot-celebration-dialog" aria-labelledby="celebration-title">
+    <div class="celebration-stage">
+      <div class="celebration-rays" aria-hidden="true"></div>
+      <div class="confetti-layer" aria-hidden="true">
+        <span class="confetti-dot" style="left:8%; top:-8px; background:#ef4444; animation-delay:0s;"></span>
+        <span class="confetti-dot" style="left:16%; top:-12px; background:#facc15; animation-delay:0.35s;"></span>
+        <span class="confetti-dot" style="left:24%; top:-10px; background:#3b82f6; animation-delay:0.8s;"></span>
+        <span class="confetti-dot" style="left:33%; top:-14px; background:#22c55e; animation-delay:0.2s;"></span>
+        <span class="confetti-dot" style="left:42%; top:-8px; background:#a855f7; animation-delay:1.1s;"></span>
+        <span class="confetti-dot" style="left:51%; top:-12px; background:#facc15; animation-delay:0.55s;"></span>
+        <span class="confetti-dot" style="left:60%; top:-10px; background:#ef4444; animation-delay:1.35s;"></span>
+        <span class="confetti-dot" style="left:69%; top:-14px; background:#38bdf8; animation-delay:0.15s;"></span>
+        <span class="confetti-dot" style="left:78%; top:-8px; background:#4ade80; animation-delay:0.9s;"></span>
+        <span class="confetti-dot" style="left:86%; top:-12px; background:#facc15; animation-delay:0.45s;"></span>
+        <span class="confetti-dot" style="left:92%; top:-10px; background:#c084fc; animation-delay:1.5s;"></span>
+        <span class="confetti-dot" style="left:29%; top:-16px; background:#fb7185; animation-delay:1.7s;"></span>
+      </div>
+
+      <div class="mascot-spotlight">
+        <img
+          src="/assets/python-mascot.jpg"
+          alt="Mascota python-mascot felicitando al entrenador por su logro"
+          width="150"
+          height="150"
+          decoding="async"
+        />
+      </div>
+
+      <div class="rpg-speech-box">
+        <span id="celebration-kicker" class="celebration-kicker">¡Logro desbloqueado!</span>
+        <h1 id="celebration-title" style="margin:0.15rem 0 0; font-size:1.3rem;">¡Excelente trabajo!</h1>
+        <p id="celebration-message" style="margin:0; font-size:1rem;"></p>
+        <div id="celebration-stats" class="badge badge-success"></div>
+      </div>
+
+      <button type="button" id="btn-celebration-continue" class="btn btn-primary" autofocus>
+        ¡Continuar aventura!
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Confirmación para terminar el juego -->
+  <dialog id="finish-game-dialog" closedby="any" aria-labelledby="finish-dialog-title">
+    <div class="dialog-head">
+      <h1 id="finish-dialog-title">
+        <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+          <line x1="4" y1="22" x2="4" y2="15"/>
+        </svg>
+        ¿Terminar el juego?
+      </h1>
+      <button type="button" class="btn" command="close" commandfor="finish-game-dialog" aria-label="Cerrar confirmación">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin:0;">
+        Si confirmas, se guardarán tu puntaje acumulado y la nota obtenida hasta este momento en SQLite y se cerrará tu sesión actual.
+      </p>
+      <div class="player-meta">
+        <span id="finish-dialog-stats" class="badge badge-primary">Puntaje actual: 0 pts · Nota: 1.0</span>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="btn-cancel-finish" class="btn">Seguir jugando</button>
+      <button type="button" id="btn-confirm-finish" class="btn btn-accent-red">Sí, guardar y terminar</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 5: Bloqueo por modo pantalla completa obligatorio (único en <body>) -->
+  <dialog id="lockdown-dialog" closedby="none" aria-labelledby="lockdown-dialog-title">
+    <div class="dialog-head">
+      <h1 id="lockdown-dialog-title">
+        <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Modo pantalla completa obligatorio
+      </h1>
+    </div>
+    <div class="dialog-body">
+      <div class="lockdown-banner">
+        <strong id="lockdown-reason">Para continuar la partida debes activar el modo pantalla completa.</strong>
+        <p style="margin:0; font-size:0.92rem;">
+          Mientras la partida esté activa, no se permite salir de pantalla completa ni abrir o cambiar a otras pestañas o ventanas del navegador.
+        </p>
+      </div>
+      <div class="player-meta">
+        <span id="lockdown-count-badge" class="badge badge-warning">Incidencias registradas: 0</span>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="btn-enter-fullscreen" class="btn btn-primary" autofocus>
+        Activar pantalla completa y continuar
+      </button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      // Fallback oficial para dialog[closedby="any"] en navegadores sin soporte nativo
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+          dialog.addEventListener("click", (event) => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            const isDialogContent =
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width;
+            if (isDialogContent) return;
+            dialog.close();
+          });
+        }
+      }
+
+      // Fallback declarativo para command="close" / "show-modal"
+      if (!("commandForElement" in HTMLButtonElement.prototype)) {
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[command][commandfor]");
+          if (!btn) return;
+          const target = document.getElementById(btn.getAttribute("commandfor"));
+          if (!target || typeof target.showModal !== "function") return;
+          const cmd = btn.getAttribute("command");
+          if (cmd === "show-modal" && !target.open) target.showModal();
+          if (cmd === "close" && target.open) target.close();
+        });
+      }
+
+      // Detección fiable de transición discreta en top-layer (Modern Web Guidance)
+      let supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+          return false;
+        }
+        const probe = document.createElement("div");
+        probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = "none";
+        supportsDisplayTransition = getComputedStyle(probe).display === "block";
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      function supportsTopLayerExit() {
+        return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+      }
+
+      async function closeTopLayer(element) {
+        if (!element.open) return;
+        if (!supportsTopLayerExit()) {
+          element.setAttribute("data-closing", "");
+          const animations = element.getAnimations({ subtree: true });
+          if (animations.length > 0) {
+            await Promise.race([
+              Promise.allSettled(animations.map((a) => a.finished)),
+              new Promise((r) => setTimeout(r, 450)),
+            ]);
+          }
+          if (!element.hasAttribute("data-closing")) return;
+          element.removeAttribute("data-closing");
+        }
+        if (element.open) element.close();
+      }
+
+      // Referencias DOM
+      const runtimePill = document.getElementById("runtime-pill");
+      const runtimeStatusText = document.getElementById("runtime-status-text");
+      const serverPill = document.getElementById("server-pill");
+      const serverStatusText = document.getElementById("server-status-text");
+      const securityPill = document.getElementById("security-pill");
+      const securityStatusText = document.getElementById("security-status-text");
+      const timerPill = document.getElementById("timer-pill");
+      const timerText = document.getElementById("timer-text");
+      const loadingBanner = document.getElementById("loading-banner");
+      const mainContent = document.getElementById("main-content");
+
+      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+      const btnTheme = document.getElementById("btn-theme");
+      const btnHistory = document.getElementById("btn-history");
+      const btnSwitchPlayer = document.getElementById("btn-switch-player");
+
+      const activePlayerName = document.getElementById("active-player-name");
+      const activeSessionBadge = document.getElementById("active-session-badge");
+      const totalScoreBadge = document.getElementById("total-score-badge");
+      const streakBadge = document.getElementById("streak-badge");
+      const statsBadge = document.getElementById("stats-badge");
+
+      const challengeLevelBadge = document.getElementById("challenge-level-badge");
+      const challengeTypeText = document.getElementById("challenge-type-text");
+      const challengePointsBadge = document.getElementById("challenge-points-badge");
+      const challengeRecoveryBadge = document.getElementById("challenge-recovery-badge");
+      const challengeHeading = document.getElementById("challenge-heading");
+      const challengeProgressText = document.getElementById("challenge-progress-text");
+      const challengePrompt = document.getElementById("challenge-prompt");
+      const globalSecurityNotice = document.getElementById("global-security-notice");
+      const tablesContainer = document.getElementById("tables-container");
+      const hintBox = document.getElementById("hint-box");
+
+      const answerForm = document.getElementById("answer-form");
+      const mcqContainer = document.getElementById("mcq-container");
+      const mcqOptionsList = document.getElementById("mcq-options-list");
+      const codeContainer = document.getElementById("code-container");
+      const codeInput = document.getElementById("code-input");
+      const editorSecurityMsg = document.getElementById("editor-security-msg");
+      const btnSubmit = document.getElementById("btn-submit");
+      const btnHint = document.getElementById("btn-hint");
+      const btnNext = document.getElementById("btn-next");
+      const btnFinishGame = document.getElementById("btn-finish-game");
+      const feedbackBox = document.getElementById("feedback-box");
+
+      const rankingList = document.getElementById("ranking-list");
+      const rankingCountBadge = document.getElementById("ranking-count-badge");
+      const gradeScaleRule = document.getElementById("grade-scale-rule");
+      const selftestStatus = document.getElementById("selftest-status");
+
+      const playerDialog = document.getElementById("player-dialog");
+      const playerForm = document.getElementById("player-form");
+      const playerNameInput = document.getElementById("player-name-input");
+      const playerNameError = document.getElementById("player-name-error");
+      const btnCancelPlayer = document.getElementById("btn-cancel-player");
+
+      const historyDialog = document.getElementById("history-dialog");
+      const historyTbody = document.getElementById("history-tbody");
+
+      const celebrationDialog = document.getElementById("mascot-celebration-dialog");
+      const celebrationKicker = document.getElementById("celebration-kicker");
+      const celebrationTitle = document.getElementById("celebration-title");
+      const celebrationMessage = document.getElementById("celebration-message");
+      const celebrationStats = document.getElementById("celebration-stats");
+      const btnCelebrationContinue = document.getElementById("btn-celebration-continue");
+
+      const cheatsheetDialog = document.getElementById("cheatsheet-dialog");
+      const finishGameDialog = document.getElementById("finish-game-dialog");
+      const finishDialogStats = document.getElementById("finish-dialog-stats");
+      const btnCancelFinish = document.getElementById("btn-cancel-finish");
+      const btnConfirmFinish = document.getElementById("btn-confirm-finish");
+      const lockdownDialog = document.getElementById("lockdown-dialog");
+      const lockdownReason = document.getElementById("lockdown-reason");
+      const lockdownCountBadge = document.getElementById("lockdown-count-badge");
+      const btnEnterFullscreen = document.getElementById("btn-enter-fullscreen");
+
+      // Estado de la app
+      const SESSION_STORAGE_KEY = "pyoop_active_session";
+      let currentSessionId = null;
+      let currentSessionToken = null;
+      let currentPlayerName = null;
+      let currentChallenge = null;
+      let hintUsedForCurrent = false;
+      let challengeSolved = false;
+      let isSubmitting = false;
+      let isHintSubmitting = false;
+      let isAdvancing = false;
+      let lastAuthoritativeSession = null;
+      let pendingCelebrationAction = null;
+      let latestRanking = [];
+      let gradeConfig = { max_score: 2000, exigencia: 0.5, corte: 1200 };
+      let timerDurationSeconds = 1800;
+      let sessionDeadlineMs = null;
+      let timerIntervalId = null;
+      let isTimingOut = false;
+      let isFinishing = false;
+      let sessionCompleted = false;
+      let securityViolations = 0;
+      let lastViolationAt = 0;
+      let securityNoticeTimer = null;
+
+      function saveActiveSessionRef(id, token) {
+        try {
+          if (id && token) {
+            sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ id, token }));
+          }
+        } catch {}
+      }
+
+      function loadActiveSessionRef() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.id === "string" && typeof parsed.token === "string") {
+            return parsed;
+          }
+        } catch {}
+        return null;
+      }
+
+      function clearActiveSessionRef() {
+        try {
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch {}
+      }
+
+      function sessionHeaders() {
+        return currentSessionToken ? { "X-Session-Token": currentSessionToken } : {};
+      }
+
+      function formatRemainingTime(totalSeconds) {
+        const s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        if (hrs > 0) {
+          return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        }
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function applyTimerConfig(cfg) {
+        if (!cfg || typeof cfg !== "object") return;
+        const durSec = Number(cfg.duration_seconds);
+        if (Number.isFinite(durSec) && durSec > 0) {
+          timerDurationSeconds = Math.round(durSec);
+          if (!currentSessionId && sessionDeadlineMs === null) {
+            timerText.textContent = formatRemainingTime(timerDurationSeconds);
+          }
+        }
+      }
+
+      function stopSessionTimer() {
+        if (timerIntervalId !== null) {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
+        }
+        sessionDeadlineMs = null;
+      }
+
+      function updateTimerDisplay() {
+        if (!timerPill || !timerText) return;
+        if (!currentSessionId || sessionCompleted || sessionDeadlineMs === null) {
+          timerPill.classList.remove("warning", "urgent");
+          return;
+        }
+        const remSec = Math.max(0, Math.ceil((sessionDeadlineMs - Date.now()) / 1000));
+        timerText.textContent = formatRemainingTime(remSec);
+        const warnThreshold = Math.min(300, Math.max(30, Math.round(timerDurationSeconds * 0.2)));
+        timerPill.classList.toggle("urgent", remSec <= 60);
+        timerPill.classList.toggle("warning", remSec > 60 && remSec <= warnThreshold);
+        if (remSec <= 0) {
+          handleSessionTimeout();
+        }
+      }
+
+      function syncTimerFromSession(session) {
+        if (!session || session.estado !== "en_progreso") {
+          stopSessionTimer();
+          return;
+        }
+        const remSec = Math.max(0, Number(session.remaining_seconds ?? timerDurationSeconds));
+        sessionDeadlineMs = Date.now() + remSec * 1000;
+        if (timerIntervalId === null) {
+          timerIntervalId = setInterval(updateTimerDisplay, 250);
+        }
+        updateTimerDisplay();
+      }
+
+      function closeEndedSession(finalSession, ranking, gradeCfg, reason = "timeout") {
+        stopSessionTimer();
+        if (reason === "timeout") {
+          timerText.textContent = "00:00";
+          timerPill.classList.remove("warning");
+          timerPill.classList.add("urgent");
+        } else {
+          timerPill.classList.remove("warning", "urgent");
+        }
+
+        sessionCompleted = true;
+        challengeSolved = true;
+        clearActiveSessionRef();
+        releaseKeyboardLock();
+        mainContent.inert = false;
+        mainContent.classList.remove("exam-locked");
+        for (const dlg of [lockdownDialog, finishGameDialog, cheatsheetDialog, historyDialog]) {
+          if (dlg && dlg.open) dlg.close();
+        }
+        try {
+          if (getFullscreenEl() && typeof document.exitFullscreen === "function") {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch {}
+
+        if (finalSession) renderSessionProgress(finalSession);
+        applyGradeConfig(gradeCfg);
+        renderRanking(ranking ?? latestRanking);
+
+        const trainer = finalSession?.jugador || currentPlayerName || "Entrenador";
+        const puntajeFinal = Number(finalSession?.puntaje ?? 0);
+        const notaFinal = computeChileGrade(puntajeFinal, finalSession?.nota_chile);
+        const aciertosFinal = Number(finalSession?.aciertos ?? 0);
+        const erroresFinal = Number(finalSession?.errores ?? 0);
+
+        currentSessionId = null;
+        currentSessionToken = null;
+        currentPlayerName = null;
+        currentChallenge = null;
+        lastAuthoritativeSession = null;
+        hintUsedForCurrent = false;
+        try {
+          window.__pyResetRuntime?.();
+        } catch {}
+
+        answerForm.hidden = true;
+        tablesContainer.hidden = true;
+        hintBox.hidden = true;
+        feedbackBox.hidden = true;
+        btnNext.hidden = true;
+        btnNext.disabled = true;
+        btnSubmit.disabled = true;
+        btnHint.disabled = true;
+        btnFinishGame.disabled = true;
+        updateSecurityPill(
+          "ready",
+          reason === "manual" || reason === "exhausted" ? "Sesión finalizada" : "Sesión cerrada · Tiempo agotado"
+        );
+
+        showMascotCelebration({
+          kicker:
+            reason === "exhausted"
+              ? "¡Retos completados!"
+              : reason === "manual"
+                ? "¡Juego finalizado!"
+                : "¡Tiempo finalizado!",
+          title: `Sesión cerrada, ${trainer}`,
+          message:
+            reason === "exhausted"
+              ? `Recorriste todos los retos disponibles. Se guardó tu puntaje final (${puntajeFinal} pts) y tu nota obtenida (${notaFinal}) en el ranking.`
+              : reason === "manual"
+                ? `Terminaste el juego. Se guardó tu puntaje final (${puntajeFinal} pts) y tu nota obtenida (${notaFinal}) en el ranking.`
+                : `El tiempo límite terminó. Se guardó tu puntaje final (${puntajeFinal} pts) y tu nota obtenida (${notaFinal}) en el ranking.`,
+          stats: `Nota: ${notaFinal} · Puntaje: ${puntajeFinal} / 3000 pts · Aciertos: ${aciertosFinal} · Errores: ${erroresFinal}`,
+          onContinue: () => {
+            btnCancelPlayer.hidden = true;
+            playerDialog.showModal();
+          },
+        });
+      }
+
+      function closeSessionAfterTimeout(finalSession, ranking, gradeCfg) {
+        closeEndedSession(finalSession, ranking, gradeCfg, "timeout");
+      }
+
+      async function handleSessionTimeout() {
+        if (isTimingOut || !currentSessionId || sessionCompleted) return;
+        isTimingOut = true;
+        btnSubmit.disabled = true;
+        btnHint.disabled = true;
+        btnNext.disabled = true;
+        try {
+          const res = await apiJson(`/api/sessions/${encodeURIComponent(currentSessionId)}`, {
+            method: "PATCH",
+            headers: sessionHeaders(),
+            body: JSON.stringify({
+              action: { type: "timeout" },
+              salidas_foco: securityViolations,
+            }),
+          });
+          closeSessionAfterTimeout(res.session, res.ranking, res.grade_config);
+        } catch (err) {
+          if (err?.status === 409 && err.data?.session) {
+            if (err.data.session.estado === "en_progreso" && Number(err.data.session.remaining_seconds || 0) > 0) {
+              lastAuthoritativeSession = err.data.session;
+              syncTimerFromSession(err.data.session);
+              if (!challengeSolved && !sessionCompleted) {
+                btnSubmit.disabled = false;
+                btnHint.disabled = hintUsedForCurrent;
+              }
+              btnNext.disabled = false;
+            } else {
+              closeSessionAfterTimeout(err.data.session, err.data.ranking, err.data.grade_config);
+            }
+          } else {
+            if (sessionDeadlineMs !== null) {
+              sessionDeadlineMs = Date.now() + 2000;
+            }
+          }
+        } finally {
+          isTimingOut = false;
+        }
+      }
+
+      function isExamModeActive() {
+        return Boolean(currentSessionId && !sessionCompleted);
+      }
+
+      function getFullscreenEl() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+      }
+
+      function withTimeout(promise, ms = 500) {
+        return Promise.race([
+          Promise.resolve(promise).catch(() => null),
+          new Promise((resolve) => setTimeout(() => resolve(null), ms)),
+        ]);
+      }
+
+      async function requestAppFullscreen() {
+        const el = document.documentElement;
+        try {
+          if (!getFullscreenEl()) {
+            if (typeof el.requestFullscreen === "function") {
+              await withTimeout(el.requestFullscreen(), 500);
+            } else if (typeof el.webkitRequestFullscreen === "function") {
+              await withTimeout(el.webkitRequestFullscreen(), 500);
+            }
+          }
+          if (getFullscreenEl() && navigator.keyboard && typeof navigator.keyboard.lock === "function") {
+            await withTimeout(navigator.keyboard.lock(["Escape", "KeyT", "KeyN", "KeyW", "KeyL"]), 300);
+          }
+          return Boolean(getFullscreenEl());
+        } catch {
+          return false;
+        }
+      }
+
+      function releaseKeyboardLock() {
+        try {
+          if (navigator.keyboard && typeof navigator.keyboard.unlock === "function") {
+            navigator.keyboard.unlock();
+          }
+        } catch {}
+      }
+
+      function updateSecurityPill(mode, text) {
+        securityPill.classList.remove("ready", "error");
+        if (mode === "ready") securityPill.classList.add("ready");
+        else if (mode === "error") securityPill.classList.add("error");
+        securityStatusText.textContent = text;
+        lockdownCountBadge.textContent = `Incidencias registradas: ${securityViolations}`;
+      }
+
+      function updateStreakUI(streakCount) {
+        const n = Number(streakCount || 0);
+        const mod = n > 0 && n % 5 === 0 ? 5 : n % 5;
+        streakBadge.textContent = n >= 5 && n % 5 === 0
+          ? `¡Racha sin pistas: ${n}!`
+          : `Racha sin pistas: ${mod} / 5 (total ${n})`;
+        streakBadge.classList.toggle("hot", n > 0);
+      }
+
+      function showSecurityNotice(msg) {
+        clearTimeout(securityNoticeTimer);
+        if (!codeContainer.hidden) {
+          editorSecurityMsg.textContent = msg;
+          editorSecurityMsg.hidden = false;
+        }
+        globalSecurityNotice.textContent = msg;
+        globalSecurityNotice.hidden = false;
+        securityNoticeTimer = setTimeout(() => {
+          editorSecurityMsg.hidden = true;
+          globalSecurityNotice.hidden = true;
+        }, 4000);
+      }
+
+      function persistSecurityViolation() {
+        if (!currentSessionId || !currentSessionToken) return;
+        fetch(`/api/sessions/${encodeURIComponent(currentSessionId)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", ...sessionHeaders() },
+          body: JSON.stringify({
+            action: { type: "security_violation" },
+            salidas_foco: securityViolations,
+          }),
+          keepalive: true,
+        }).catch(() => {});
+      }
+
+      function engageLockdown(reasonText, countViolation = false) {
+        if (!isExamModeActive()) return;
+        mainContent.inert = true;
+        mainContent.classList.add("exam-locked");
+
+        if (countViolation) {
+          const now = Date.now();
+          if (now - lastViolationAt > 800) {
+            securityViolations += 1;
+            lastViolationAt = now;
+            persistSecurityViolation();
+          }
+        }
+
+        lockdownReason.textContent = reasonText;
+        updateSecurityPill("error", `Bloqueado · ${securityViolations} ${securityViolations === 1 ? "salida" : "salidas"}`);
+
+        for (const dlg of [cheatsheetDialog, historyDialog, finishGameDialog, playerDialog]) {
+          if (dlg && dlg.open) dlg.close();
+        }
+        if (!lockdownDialog.open) {
+          lockdownDialog.showModal();
+        }
+      }
+
+      function releaseLockdownIfReady() {
+        if (!isExamModeActive()) {
+          mainContent.inert = false;
+          mainContent.classList.remove("exam-locked");
+          if (lockdownDialog.open) lockdownDialog.close();
+          return;
+        }
+        if (getFullscreenEl() && !document.hidden) {
+          mainContent.inert = false;
+          mainContent.classList.remove("exam-locked");
+          if (lockdownDialog.open) lockdownDialog.close();
+          const suffix = securityViolations > 0 ? ` · ${securityViolations} ${securityViolations === 1 ? "alerta" : "alertas"}` : "";
+          updateSecurityPill("ready", `Pantalla completa activa${suffix}`);
+        }
+      }
+
+      lockdownDialog.addEventListener("cancel", (e) => {
+        if (isExamModeActive()) e.preventDefault();
+      });
+
+      btnEnterFullscreen.addEventListener("click", async () => {
+        const entered = await requestAppFullscreen();
+        if (entered && getFullscreenEl()) {
+          mainContent.inert = false;
+          mainContent.classList.remove("exam-locked");
+          if (lockdownDialog.open) lockdownDialog.close();
+          const suffix = securityViolations > 0 ? ` · ${securityViolations} ${securityViolations === 1 ? "alerta" : "alertas"}` : "";
+          updateSecurityPill("ready", `Pantalla completa activa${suffix}`);
+          if (!codeContainer.hidden) codeInput.focus();
+        } else {
+          lockdownReason.textContent =
+            "El navegador no activó la pantalla completa. Haz clic nuevamente en el botón o presiona F11 y confirma el permiso.";
+        }
+      });
+
+      // Bloqueo de apertura de ventanas/pestañas y salidas de foco durante la partida
+      try {
+        const nativeOpen = window.open.bind(window);
+        window.open = (...args) => {
+          if (isExamModeActive()) {
+            showSecurityNotice("Bloqueado: no se permite abrir nuevas ventanas o pestañas durante la partida.");
+            return null;
+          }
+          return nativeOpen(...args);
+        };
+      } catch {}
+
+      function handleRestrictedLinkClick(e) {
+        if (!isExamModeActive()) return;
+        const link = e.target.closest("a[href]");
+        if (!link) return;
+        const isNewTabAttr = link.getAttribute("target") === "_blank";
+        const isMiddleClick = e.type === "auxclick" && e.button === 1;
+        const isModifiedClick = e.ctrlKey || e.metaKey || e.shiftKey;
+        const isDownload = link.hasAttribute("download");
+        if (isNewTabAttr || isMiddleClick || isModifiedClick || (!isDownload && link.getAttribute("href") !== "#main-content")) {
+          e.preventDefault();
+          e.stopPropagation();
+          showSecurityNotice("Bloqueado: no está permitido abrir enlaces o nuevas pestañas durante la partida.");
+        }
+      }
+      document.addEventListener("click", handleRestrictedLinkClick, true);
+      document.addEventListener("auxclick", handleRestrictedLinkClick, true);
+
+      // Bloqueo global de copia, corte, arrastre, menú contextual y selección fuera de campos editables
+      const GLOBAL_NO_COPY_MSG = "No está permitido copiar, cortar ni arrastrar contenido en la aplicación.";
+      for (const evtName of ["copy", "cut", "dragstart", "contextmenu"]) {
+        document.addEventListener(
+          evtName,
+          (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if ((evtName === "copy" || evtName === "cut") && e.clipboardData) {
+              try {
+                e.clipboardData.setData("text/plain", "");
+              } catch {}
+            }
+            showSecurityNotice(GLOBAL_NO_COPY_MSG);
+          },
+          true
+        );
+      }
+
+      document.addEventListener(
+        "selectstart",
+        (e) => {
+          if (e.target instanceof Element && e.target.closest("input, textarea")) return;
+          e.preventDefault();
+        },
+        true
+      );
+
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.isComposing) return;
+          const key = String(e.key || "").toLowerCase();
+          const mod = e.ctrlKey || e.metaKey;
+          const isEditable = e.target instanceof Element && Boolean(e.target.closest("input, textarea"));
+          const isCopyCutKey =
+            (mod && ["c", "x"].includes(key)) ||
+            (e.ctrlKey && e.key === "Insert") ||
+            (e.shiftKey && e.key === "Delete") ||
+            (mod && key === "a" && !isEditable);
+          if (isCopyCutKey) {
+            e.preventDefault();
+            e.stopPropagation();
+            showSecurityNotice(GLOBAL_NO_COPY_MSG);
+          }
+        },
+        true
+      );
+
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          if (!isExamModeActive()) return;
+          const key = String(e.key || "").toLowerCase();
+          const mod = e.ctrlKey || e.metaKey;
+          const blockedCombo =
+            (mod && ["t", "n", "w", "l", "o", "u", "p", "s"].includes(key)) ||
+            (e.altKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) ||
+            e.key === "F11";
+          if (blockedCombo) {
+            e.preventDefault();
+            e.stopPropagation();
+            showSecurityNotice("Atajo restringido: permanece en esta ventana en pantalla completa.");
+          }
+        },
+        true
+      );
+
+      window.addEventListener("beforeunload", (e) => {
+        if (!isExamModeActive()) return;
+        e.preventDefault();
+        e.returnValue = "";
+      });
+
+      const onFullscreenChange = () => {
+        if (!isExamModeActive()) return;
+        if (!getFullscreenEl()) {
+          engageLockdown("Saliste del modo pantalla completa. Actívalo nuevamente para continuar.", true);
+        } else {
+          releaseLockdownIfReady();
+        }
+      };
+      document.addEventListener("fullscreenchange", onFullscreenChange);
+      document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+
+      document.addEventListener("visibilitychange", () => {
+        if (isExamModeActive() && document.hidden) {
+          engageLockdown(
+            "Se detectó un cambio de pestaña o minimización del navegador. No está permitido salir durante la partida.",
+            true
+          );
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        if (isExamModeActive()) {
+          engageLockdown("La ventana perdió el foco (cambio de ventana o aplicación externa detectado).", true);
+        }
+      });
+
+      // Toggle de tema claro/oscuro de 2 estados (Modern Web Guidance)
+      const THEME_STORAGE_KEY = "pyoop_color_scheme";
+      const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function applyColorScheme(stored) {
+        colorSchemeMeta.content = stored ?? "light dark";
+      }
+
+      btnTheme.addEventListener("click", () => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem(THEME_STORAGE_KEY);
+        } catch {}
+        const sysDark = darkMedia.matches;
+        const renderedDark = stored ? stored === "dark" : sysDark;
+        const target = renderedDark ? "light" : "dark";
+        const matchesSystem = (target === "dark") === sysDark;
+
+        try {
+          if (matchesSystem) {
+            localStorage.removeItem(THEME_STORAGE_KEY);
+            applyColorScheme(null);
+          } else {
+            localStorage.setItem(THEME_STORAGE_KEY, target);
+            applyColorScheme(target);
+          }
+        } catch {
+          applyColorScheme(matchesSystem ? null : target);
+        }
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === THEME_STORAGE_KEY) {
+          applyColorScheme(e.newValue);
+        }
+      });
+
+      for (const dlg of document.querySelectorAll("dialog")) {
+        dlg.addEventListener("close", () => { dlg.returnValue = ""; });
+      }
+
+      celebrationDialog.addEventListener("cancel", (e) => {
+        e.preventDefault();
+        closeTopLayer(celebrationDialog).then(() => {
+          if (typeof pendingCelebrationAction === "function") {
+            const fn = pendingCelebrationAction;
+            pendingCelebrationAction = null;
+            fn();
+          }
+        });
+      });
+
+      // Helpers API REST
+      async function apiJson(url, options = {}) {
+        const res = await fetch(url, {
+          ...options,
+          headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const err = new Error(data.error || `Error HTTP ${res.status}`);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Avatares Poké-Python y medallas SVG para el ranking
+      const AVATAR_COLORS = ["#ef4444", "#2563eb", "#eab308", "#16a34a", "#7c3aed", "#db2777", "#0284c7", "#ea580c"];
+      function getAvatarColor(name) {
+        let h = 0;
+        for (let i = 0; i < name.length; i++) {
+          h = (h * 31 + name.charCodeAt(i)) >>> 0;
+        }
+        return AVATAR_COLORS[h % AVATAR_COLORS.length];
+      }
+
+      function createMedalOrRankNode(idx) {
+        const span = document.createElement("span");
+        span.className = "rank-pos";
+        if (idx === 0 || idx === 1 || idx === 2) {
+          const fill = idx === 0 ? "#eab308" : idx === 1 ? "#94a3b8" : "#c2783a";
+          const label = idx === 0 ? "1°" : idx === 1 ? "2°" : "3°";
+          span.setAttribute("aria-label", label);
+          span.innerHTML = `<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="14" r="6.5" fill="${fill}" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8.5 3h7l-1.5 5h-4L8.5 3Z" fill="${fill}" stroke="currentColor" stroke-width="1.2"/>
+            <text x="12" y="16.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">${idx + 1}</text>
+          </svg>`;
+        } else {
+          span.textContent = `${idx + 1}`;
+        }
+        return span;
+      }
+
+      function createTrainerAvatarNode(name) {
+        const avatar = document.createElement("span");
+        avatar.className = "rank-avatar";
+        avatar.style.backgroundColor = getAvatarColor(name);
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.innerHTML = `<svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="11" stroke="#ffffff" stroke-width="2.2"/>
+          <path d="M5 16h22" stroke="#ffffff" stroke-width="2.2"/>
+          <circle cx="16" cy="16" r="3.6" fill="#facc15" stroke="#0f172a" stroke-width="1.6"/>
+        </svg>`;
+        return avatar;
+      }
+
+      function applyGradeConfig(cfg) {
+        if (!cfg || typeof cfg !== "object") return;
+        const maxScore = Number(cfg.max_score);
+        const exigencia = Number(cfg.exigencia);
+        if (Number.isFinite(maxScore) && maxScore > 0) gradeConfig.max_score = maxScore;
+        if (Number.isFinite(exigencia) && exigencia > 0 && exigencia < 1) gradeConfig.exigencia = exigencia;
+        gradeConfig.corte = Number.isFinite(Number(cfg.corte))
+          ? Number(cfg.corte)
+          : Math.round(gradeConfig.max_score * gradeConfig.exigencia);
+        if (gradeScaleRule) {
+          const pct = Math.round(gradeConfig.exigencia * 100);
+          gradeScaleRule.innerHTML =
+            `• Nota Chile (${pct}% exigencia): <strong>1.0 a 7.0</strong> (4.0 en ${gradeConfig.corte} pts · 7.0 desde ${gradeConfig.max_score} pts)`;
+        }
+      }
+
+      function computeChileGrade(score, serverGrade) {
+        if (typeof window.__pyCalcularNotaChile === "function") {
+          try {
+            return window.__pyCalcularNotaChile(Number(score) || 0, gradeConfig.max_score, gradeConfig.exigencia);
+          } catch {}
+        }
+        if (typeof serverGrade === "number" && Number.isFinite(serverGrade)) {
+          return serverGrade.toFixed(1);
+        }
+        return "1.0";
+      }
+
+      function renderRanking(ranking) {
+        latestRanking = Array.isArray(ranking) ? ranking : [];
+        if (latestRanking.length === 0) {
+          rankingCountBadge.textContent = "0 entrenadores";
+          rankingList.innerHTML = `
+            <li class="ranking-item">
+              <span class="rank-pos">—</span>
+              <span class="rank-avatar" style="background:#ef4444;" aria-hidden="true">OO</span>
+              <span class="rank-player">
+                <span class="rank-name">Aún no hay registros</span>
+                <span class="rank-meta">Inicia sesión para aparecer aquí</span>
+              </span>
+              <span class="rank-metrics">
+                <span class="rank-score">0 pts</span>
+                <span class="rank-grade grade-fail">1.0</span>
+              </span>
+            </li>`;
+          return;
+        }
+
+        rankingCountBadge.textContent = `${latestRanking.length} ${latestRanking.length === 1 ? "entrenador" : "entrenadores"}`;
+        rankingList.innerHTML = "";
+        latestRanking.forEach((row, idx) => {
+          const isActive = Boolean(currentPlayerName && row.jugador === currentPlayerName);
+          const li = document.createElement("li");
+          li.className = "ranking-item" + (isActive ? " is-active" : "");
+
+          const pos = createMedalOrRankNode(idx);
+          const avatar = createTrainerAvatarNode(row.jugador);
+
+          const playerCol = document.createElement("span");
+          playerCol.className = "rank-player";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "rank-name";
+          nameSpan.textContent = row.jugador + (isActive ? " (tú)" : "");
+
+          const metaSpan = document.createElement("span");
+          metaSpan.className = "rank-meta";
+          metaSpan.textContent = `Medalla ${row.mejor_nivel}/3 · ${row.sesiones} ${row.sesiones === 1 ? "sesión" : "sesiones"}`;
+
+          playerCol.append(nameSpan, metaSpan);
+
+          const metricsCol = document.createElement("span");
+          metricsCol.className = "rank-metrics";
+
+          const scoreSpan = document.createElement("span");
+          scoreSpan.className = "rank-score";
+          scoreSpan.textContent = `${row.mejor_puntaje} pts`;
+
+          const notaStr = computeChileGrade(row.mejor_puntaje, row.nota_chile);
+          const notaNum = Number(notaStr);
+          const gradeSpan = document.createElement("span");
+          gradeSpan.className =
+            "rank-grade " + (notaNum >= 6.0 ? "grade-top" : notaNum >= 4.0 ? "grade-pass" : "grade-fail");
+          // muestra Nota 1 a 7 según el cálculo de la nota chilena
+          //
+          //gradeSpan.textContent = `Nota `;
+          gradeSpan.textContent = `${notaStr}`;
+          metricsCol.append(scoreSpan, gradeSpan);
+
+          li.append(pos, avatar, playerCol, metricsCol);
+          rankingList.appendChild(li);
+        });
+      }
+
+      // Conexión SSE en tiempo real
+      function connectLiveRanking() {
+        const es = new EventSource("/api/events");
+        es.addEventListener("open", () => {
+          serverPill.classList.remove("error");
+          serverPill.classList.add("ready");
+        });
+        es.addEventListener("ranking", (ev) => {
+          try {
+            const payload = JSON.parse(ev.data);
+            serverPill.classList.remove("error");
+            serverPill.classList.add("ready");
+            serverStatusText.textContent = `En vivo · ${payload.online_count} en línea`;
+            applyGradeConfig(payload.grade_config);
+            applyTimerConfig(payload.timer_config);
+            renderRanking(payload.ranking);
+          } catch (err) {
+            console.error("Error procesando SSE:", err);
+          }
+        });
+        es.addEventListener("error", () => {
+          serverPill.classList.remove("ready");
+          serverPill.classList.add("error");
+          serverStatusText.textContent = "Reconectando...";
+        });
+      }
+      connectLiveRanking();
+
+      function renderSessionProgress(session) {
+        if (!session) return;
+        activePlayerName.textContent = session.jugador;
+        activeSessionBadge.textContent = `Sesión: ${session.id_sesion.slice(0, 8)}`;
+        totalScoreBadge.textContent = `Total: ${session.puntaje} / 3000 pts`;
+        statsBadge.textContent = `Aciertos: ${session.aciertos} · Errores: ${session.errores}`;
+
+        const scores = [session.puntaje_n1, session.puntaje_n2, session.puntaje_n3];
+        for (let lvl = 1; lvl <= 3; lvl++) {
+          const pts = scores[lvl - 1];
+          const card = document.getElementById(`lvl-card-${lvl}`);
+          const scoreEl = document.getElementById(`lvl-score-${lvl}`);
+          const barEl = document.getElementById(`lvl-bar-${lvl}`);
+
+          scoreEl.textContent = `${pts} / 1000`;
+          barEl.style.inlineSize = `${Math.min(100, (pts / 1000) * 100)}%`;
+
+          card.classList.remove("active", "completed");
+          if (pts >= 1000 || (session.estado === "completado" && lvl === 3)) {
+            card.classList.add("completed");
+          } else if (session.nivel_actual === lvl) {
+            card.classList.add("active");
+          }
+        }
+      }
+
+      function renderChallenge(ch) {
+        currentChallenge = ch;
+        hintUsedForCurrent = false;
+        challengeSolved = false;
+
+        feedbackBox.hidden = true;
+        feedbackBox.innerHTML = "";
+        hintBox.hidden = true;
+        hintBox.innerHTML = "";
+        btnNext.hidden = true;
+        btnNext.disabled = true;
+        btnSubmit.disabled = false;
+        btnHint.disabled = false;
+        btnFinishGame.disabled = false;
+
+        if (!ch) return;
+
+        btnNext.hidden = false;
+        btnNext.disabled = false;
+
+        challengeLevelBadge.textContent = `Nivel ${ch.level} · ${ch.level_name}`;
+        challengeTypeText.textContent = ch.kind === "mcq" ? "Opción múltiple" : "Código Python POO";
+        challengePointsBadge.textContent = `+${ch.points} pts`;
+        challengeRecoveryBadge.hidden = !ch.is_recovery;
+        challengeHeading.textContent = ch.title;
+        challengeProgressText.textContent = `Reto ${ch.index_in_level} / ${ch.total_in_level}`;
+        challengePrompt.innerHTML = ch.prompt_html;
+
+        tablesContainer.innerHTML = "";
+        let hasVisuals = false;
+
+        if (Array.isArray(ch.input_vars) && ch.input_vars.length > 0) {
+          for (const v of ch.input_vars) {
+            const card = document.createElement("div");
+            card.className = "var-card";
+            card.innerHTML = `
+              <div class="var-card-head">
+                <span>Clase base disponible: <code>${escapeHtml(v.name)}</code></span>
+                <span class="type-pill">${escapeHtml(v.type_name)}</span>
+              </div>
+              <pre class="code-preview">${escapeHtml(v.repr_text)}</pre>
+            `;
+            tablesContainer.appendChild(card);
+            hasVisuals = true;
+          }
+        }
+
+        if (ch.expected_preview_html) {
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrapper";
+          wrap.tabIndex = 0;
+          wrap.setAttribute("role", "region");
+          wrap.setAttribute("aria-label", "Casos de prueba esperados");
+          wrap.innerHTML = ch.expected_preview_html;
+          tablesContainer.appendChild(wrap);
+          hasVisuals = true;
+        }
+        tablesContainer.hidden = !hasVisuals;
+
+        answerForm.hidden = false;
+        if (ch.kind === "mcq") {
+          mcqContainer.hidden = false;
+          codeContainer.hidden = true;
+          codeInput.required = false;
+          mcqOptionsList.innerHTML = "";
+          ch.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+            label.className = "mcq-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "mcq_choice";
+            radio.value = String(i);
+            const span = document.createElement("span");
+            span.innerHTML = opt;
+            label.append(radio, span);
+            mcqOptionsList.appendChild(label);
+          });
+        } else {
+          mcqContainer.hidden = true;
+          codeContainer.hidden = false;
+          codeInput.required = true;
+          codeInput.value = ch.starter || "";
+          codeInput.focus();
+        }
+      }
+
+      function showMascotCelebration({ kicker, title, message, stats, onContinue }) {
+        celebrationKicker.textContent = kicker;
+        celebrationTitle.textContent = title;
+        celebrationMessage.textContent = message;
+        celebrationStats.textContent = stats;
+        pendingCelebrationAction = onContinue;
+        celebrationDialog.removeAttribute("data-closing");
+        if (!celebrationDialog.open) {
+          celebrationDialog.showModal();
+        }
+      }
+
+      function applySyncedState(syncRes, showHintIfUsed = true) {
+        if (!syncRes) return;
+        updateStreakUI(syncRes.streak_no_hint || 0);
+        if (syncRes.challenge) {
+          renderChallenge(syncRes.challenge);
+          hintUsedForCurrent = Boolean(syncRes.hint_used_current);
+          challengeSolved = Boolean(syncRes.solved_current);
+          if (showHintIfUsed && hintUsedForCurrent && syncRes.hint_html) {
+            hintBox.hidden = false;
+            hintBox.innerHTML = `<strong>Pista (−35 pts · racha reiniciada):</strong> ${syncRes.hint_html}`;
+            btnHint.disabled = true;
+          }
+          if (challengeSolved) {
+            btnSubmit.disabled = true;
+            btnHint.disabled = true;
+            btnNext.hidden = false;
+            btnNext.disabled = false;
+          }
+        }
+      }
+
+      // Callback llamado desde Python cuando PyScript está listo
+      window.__onPyReady = async (infoJson) => {
+        try {
+          const info = JSON.parse(infoJson);
+          runtimePill.classList.add("ready");
+          runtimeStatusText.textContent = `Python ${info.python}`;
+
+          if (info.selftest) {
+            selftestStatus.innerHTML = `Retos verificados:<strong> ${info.selftest.passed}/${info.selftest.total}</strong>`;
+            console.log("[PyMonOOP SelfTest]", JSON.stringify(info.selftest));
+          }
+
+          const rankRes = await apiJson("/api/ranking");
+          applyGradeConfig(rankRes.grade_config);
+          applyTimerConfig(rankRes.timer_config);
+          renderRanking(rankRes.ranking);
+
+          loadingBanner.hidden = true;
+          btnHistory.disabled = false;
+          btnSwitchPlayer.disabled = false;
+
+          const savedRef = loadActiveSessionRef();
+          let restored = false;
+          if (savedRef) {
+            try {
+              let sessRes = await apiJson(`/api/sessions/${encodeURIComponent(savedRef.id)}`, {
+                headers: { "X-Session-Token": savedRef.token },
+              });
+              if (sessRes?.session && sessRes.session.estado === "en_progreso") {
+                currentSessionId = sessRes.session.id_sesion;
+                currentSessionToken = savedRef.token;
+                currentPlayerName = sessRes.session.jugador;
+                sessionCompleted = false;
+                securityViolations = Number(sessRes.session.salidas_foco || 0);
+                lastViolationAt = 0;
+
+                if (sessRes.session.runtime_state?.solved_current) {
+                  sessRes = await apiJson(`/api/sessions/${encodeURIComponent(currentSessionId)}`, {
+                    method: "PATCH",
+                    headers: sessionHeaders(),
+                    body: JSON.stringify({
+                      action: { type: "advance", expected_seq: sessRes.session.event_seq },
+                      salidas_foco: securityViolations,
+                    }),
+                  });
+                }
+
+                if (sessRes.exhausted || sessRes.session.estado !== "en_progreso") {
+                  closeEndedSession(
+                    sessRes.session,
+                    sessRes.ranking,
+                    sessRes.grade_config,
+                    sessRes.exhausted ? "exhausted" : (sessRes.session.estado === "tiempo_agotado" ? "timeout" : "manual")
+                  );
+                  restored = true;
+                } else {
+                  lastAuthoritativeSession = sessRes.session;
+                  const syncRes = JSON.parse(window.__pySyncSession(JSON.stringify(sessRes.session)));
+
+                  renderSessionProgress(sessRes.session);
+                  applyGradeConfig(sessRes.grade_config);
+                  applyTimerConfig(sessRes.timer_config);
+                  syncTimerFromSession(sessRes.session);
+                  renderRanking(sessRes.ranking);
+                  applySyncedState(syncRes, true);
+                  restored = true;
+
+                  if (!getFullscreenEl()) {
+                    engageLockdown("Recargaste la página. Activa el modo pantalla completa para continuar donde quedaste.", false);
+                  } else {
+                    releaseLockdownIfReady();
+                  }
+                }
+              } else if (sessRes?.session && (sessRes.session.estado === "tiempo_agotado" || sessRes.session.estado === "finalizado")) {
+                closeEndedSession(
+                  sessRes.session,
+                  sessRes.ranking,
+                  sessRes.grade_config,
+                  sessRes.session.estado === "finalizado" ? "manual" : "timeout"
+                );
+                restored = true;
+              } else {
+                clearActiveSessionRef();
+              }
+            } catch {
+              clearActiveSessionRef();
+            }
+          }
+
+          if (!restored) {
+            btnCancelPlayer.hidden = true;
+            playerDialog.showModal();
+          }
+        } catch (err) {
+          runtimePill.classList.add("error");
+          runtimeStatusText.textContent = "Error al inicializar";
+          console.error(err);
+        }
+      };
+
+      // Validación accesible post-interacción del nombre de entrenador (Modern Web Guidance)
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute("aria-describedby") || "")
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      };
+
+      const announcer = document.createElement("div");
+      announcer.setAttribute("aria-live", "polite");
+      announcer.className = "visually-hidden";
+      document.body.append(announcer);
+      let announceTimer;
+
+      function getPlayerNameError(val) {
+        if (val.length === 0) return "Ingresa tu nombre para continuar.";
+        if (val.length < 2) return "El nombre debe tener al menos 2 caracteres.";
+        if (val.length > 30) return "El nombre no puede superar 30 caracteres.";
+        return "";
+      }
+
+      function validatePlayerName(showMsg, announce = false) {
+        const val = playerNameInput.value.trim();
+        const msg = getPlayerNameError(val);
+        if (showMsg) {
+          playerNameError.textContent = msg;
+          playerNameInput.classList.toggle("user-invalid-fallback", Boolean(msg));
+          playerNameInput.setAttribute("aria-invalid", msg ? "true" : "false");
+          linkError(playerNameInput, Boolean(msg));
+          if (announce && msg) {
+            clearTimeout(announceTimer);
+            announcer.textContent = "";
+            announceTimer = setTimeout(() => {
+              announcer.textContent = `Nombre y apellido: ${msg}`;
+            }, 350);
+          } else if (!msg) {
+            clearTimeout(announceTimer);
+            announcer.textContent = "";
+          }
+        }
+        return msg === "";
+      }
+
+      // Registro / Cambio de entrenador
+      btnSwitchPlayer.addEventListener("click", () => {
+        playerNameError.textContent = "";
+        playerNameInput.classList.remove("user-invalid-fallback");
+        playerNameInput.setAttribute("aria-invalid", "false");
+        linkError(playerNameInput, false);
+        btnCancelPlayer.hidden = !currentSessionId;
+        playerDialog.showModal();
+      });
+
+      btnCancelPlayer.addEventListener("click", () => {
+        playerDialog.close();
+      });
+
+      let playerNameTouched = false;
+      playerNameInput.addEventListener("blur", () => {
+        if (playerNameInput.value.length > 0 || playerNameTouched) {
+          playerNameTouched = true;
+          validatePlayerName(true, true);
+        }
+      });
+
+      playerNameInput.addEventListener("input", () => {
+        if (playerNameTouched || playerNameInput.getAttribute("aria-invalid") === "true") {
+          validatePlayerName(true, false);
+        }
+      });
+
+      playerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        playerNameTouched = true;
+        if (!validatePlayerName(true, false)) {
+          playerNameInput.focus();
+          return;
+        }
+        const playerName = playerNameInput.value.trim();
+        const fsPromise = requestAppFullscreen();
+        try {
+          const serverRes = await apiJson("/api/sessions", {
+            method: "POST",
+            body: JSON.stringify({ jugador: playerName }),
+          });
+          currentSessionId = serverRes.session.id_sesion;
+          currentSessionToken = serverRes.session.session_token || null;
+          currentPlayerName = serverRes.session.jugador;
+          lastAuthoritativeSession = serverRes.session;
+          saveActiveSessionRef(currentSessionId, currentSessionToken);
+          sessionCompleted = false;
+          challengeSolved = false;
+          hintUsedForCurrent = false;
+          securityViolations = Number(serverRes.session.salidas_foco || 0);
+          lastViolationAt = 0;
+
+          const pyRaw = window.__pyStartSession(JSON.stringify(serverRes.session));
+          const pyRes = JSON.parse(pyRaw);
+
+          renderSessionProgress(serverRes.session);
+          updateStreakUI(pyRes.streak_no_hint || 0);
+          applyGradeConfig(serverRes.grade_config);
+          applyTimerConfig(serverRes.timer_config);
+          syncTimerFromSession(serverRes.session);
+          renderRanking(serverRes.ranking);
+          renderChallenge(pyRes.challenge);
+
+          playerNameInput.value = "";
+          playerNameTouched = false;
+          playerNameError.textContent = "";
+          playerNameInput.classList.remove("user-invalid-fallback");
+          playerNameInput.setAttribute("aria-invalid", "false");
+          linkError(playerNameInput, false);
+          playerDialog.close();
+
+          await fsPromise;
+          if (!getFullscreenEl()) {
+            engageLockdown("Para comenzar la partida debes activar el modo pantalla completa.", false);
+          } else {
+            releaseLockdownIfReady();
+          }
+        } catch (err) {
+          playerNameError.textContent = err.message;
+          playerNameInput.setAttribute("aria-invalid", "true");
+          linkError(playerNameInput, true);
+        }
+      });
+
+      async function advanceToNextChallenge() {
+        if (
+          isAdvancing ||
+          isSubmitting ||
+          isHintSubmitting ||
+          isFinishing ||
+          isTimingOut ||
+          sessionCompleted ||
+          !currentSessionId ||
+          !lastAuthoritativeSession
+        ) {
+          return;
+        }
+        isAdvancing = true;
+        btnNext.disabled = true;
+        btnSubmit.disabled = true;
+        btnHint.disabled = true;
+        try {
+          const serverRes = await apiJson(`/api/sessions/${encodeURIComponent(currentSessionId)}`, {
+            method: "PATCH",
+            headers: sessionHeaders(),
+            body: JSON.stringify({
+              action: {
+                type: "advance",
+                expected_seq: lastAuthoritativeSession.event_seq,
+              },
+              salidas_foco: securityViolations,
+            }),
+          });
+          if (serverRes.exhausted || ["finalizado", "completado", "tiempo_agotado"].includes(serverRes.session?.estado)) {
+            closeEndedSession(
+              serverRes.session,
+              serverRes.ranking,
+              serverRes.grade_config,
+              serverRes.exhausted ? "exhausted" : (serverRes.session?.estado === "tiempo_agotado" ? "timeout" : "manual")
+            );
+            return;
+          }
+          lastAuthoritativeSession = serverRes.session;
+          const syncRes = JSON.parse(window.__pySyncSession(JSON.stringify(serverRes.session)));
+          renderSessionProgress(serverRes.session);
+          applyGradeConfig(serverRes.grade_config);
+          syncTimerFromSession(serverRes.session);
+          renderRanking(serverRes.ranking);
+          applySyncedState(syncRes, true);
+        } catch (err) {
+          if (err?.status === 409 && (err.data?.timed_out || err.data?.finished || ["tiempo_agotado", "finalizado", "completado"].includes(err.data?.session?.estado))) {
+            closeEndedSession(
+              err.data.session,
+              err.data.ranking,
+              err.data.grade_config,
+              err.data?.finished || err.data?.session?.estado === "finalizado" ? "manual" : "timeout"
+            );
+            return;
+          }
+          if (err?.status === 409 && err.data?.session) {
+            lastAuthoritativeSession = err.data.session;
+            const syncRes = JSON.parse(window.__pySyncSession(JSON.stringify(err.data.session)));
+            renderSessionProgress(err.data.session);
+            applyGradeConfig(err.data.grade_config);
+            renderRanking(err.data.ranking);
+            applySyncedState(syncRes, true);
+          } else {
+            feedbackBox.hidden = false;
+            feedbackBox.className = "feedback-box err";
+            feedbackBox.textContent = "Error de conexión al cargar el siguiente reto. Intenta de nuevo.";
+          }
+        } finally {
+          isAdvancing = false;
+          if (!sessionCompleted) {
+            btnNext.disabled = false;
+            if (!challengeSolved) {
+              btnSubmit.disabled = false;
+              btnHint.disabled = hintUsedForCurrent;
+            }
+          }
+        }
+      }
+
+      // Enviar respuesta (evaluación local en PyScript -> persistencia autoritativa e idempotente en servidor Node/SQLite)
+      async function submitCurrentAnswer() {
+        if (isSubmitting || isAdvancing || challengeSolved || !currentSessionId || !currentChallenge) return;
+        let answerValue = "";
+        if (currentChallenge.kind === "mcq") {
+          const selected = answerForm.querySelector('input[name="mcq_choice"]:checked');
+          if (!selected) {
+            feedbackBox.hidden = false;
+            feedbackBox.className = "feedback-box err";
+            feedbackBox.textContent = "Selecciona una opción antes de comprobar tu respuesta.";
+            return;
+          }
+          answerValue = selected.value;
+        } else {
+          answerValue = codeInput.value;
+          if (!answerValue.trim()) {
+            feedbackBox.hidden = false;
+            feedbackBox.className = "feedback-box err";
+            feedbackBox.textContent = "Escribe código Python POO antes de comprobar tu respuesta.";
+            codeInput.focus();
+            return;
+          }
+        }
+
+        isSubmitting = true;
+        btnSubmit.disabled = true;
+        btnHint.disabled = true;
+        btnNext.disabled = true;
+
+        try {
+          const pyRaw = window.__pySubmitAnswer(
+            JSON.stringify({
+              session_id: currentSessionId,
+              challenge_id: currentChallenge.id,
+              answer: answerValue,
+            })
+          );
+          const pyRes = JSON.parse(pyRaw);
+          if (!pyRes.ok || pyRes.ignored) return;
+
+          const serverRes = await apiJson(`/api/sessions/${encodeURIComponent(currentSessionId)}`, {
+            method: "PATCH",
+            headers: sessionHeaders(),
+            body: JSON.stringify({
+              action: pyRes.action,
+              salidas_foco: securityViolations,
+            }),
+          });
+
+          lastAuthoritativeSession = serverRes.session;
+          const syncRes = JSON.parse(window.__pySyncSession(JSON.stringify(serverRes.session)));
+
+          renderSessionProgress(serverRes.session);
+          updateStreakUI(syncRes.streak_no_hint ?? pyRes.streak_no_hint ?? 0);
+          applyGradeConfig(serverRes.grade_config);
+          syncTimerFromSession(serverRes.session);
+          renderRanking(serverRes.ranking);
+
+          feedbackBox.hidden = false;
+          feedbackBox.className = "feedback-box " + (pyRes.correct ? "ok" : "err");
+          feedbackBox.innerHTML = pyRes.feedback_html;
+
+          if (pyRes.correct) {
+            challengeSolved = true;
+            btnSubmit.disabled = true;
+            btnHint.disabled = true;
+
+            const trainer = serverRes.session.jugador;
+            const streakNote = pyRes.streak_celebration
+              ? ` Además lograste una racha de ${pyRes.streak_no_hint} aciertos seguidos sin usar pistas.`
+              : "";
+
+            if (pyRes.game_completed) {
+              sessionCompleted = true;
+              btnNext.hidden = true;
+              btnNext.disabled = true;
+              stopSessionTimer();
+              clearActiveSessionRef();
+              releaseKeyboardLock();
+              mainContent.inert = false;
+              mainContent.classList.remove("exam-locked");
+              if (lockdownDialog.open) lockdownDialog.close();
+              updateSecurityPill("ready", "Liga completada");
+
+              showMascotCelebration({
+                kicker: "¡Campeón de la Liga PyMon OOP!",
+                title: `¡Felicidades, ${trainer}!`,
+                message: `Alcanzaste los 1000 puntos en el nivel Campeón POO y conquistaste las 3 medallas con ${serverRes.session.puntaje} puntos totales.${streakNote}`,
+                stats: `Aciertos: ${serverRes.session.aciertos} · Errores: ${serverRes.session.errores}`,
+                onContinue: () => btnSwitchPlayer.click(),
+              });
+            } else if (pyRes.level_up) {
+              const levelNames = { 2: "Líder de Gimnasio", 3: "Campeón POO" };
+              const prevLvl = serverRes.session.nivel_actual - 1;
+              const nextLvl = serverRes.session.nivel_actual;
+
+              showMascotCelebration({
+                kicker: `¡Medalla ${prevLvl} obtenida!`,
+                title: `¡Subiste de nivel, ${trainer}!`,
+                message: `Superaste los 1000 puntos del Nivel ${prevLvl} y desbloqueaste el Nivel ${nextLvl}: ${levelNames[nextLvl]}.${streakNote}`,
+                stats: `Puntaje acumulado: ${serverRes.session.puntaje} / 3000 pts`,
+                onContinue: () => advanceToNextChallenge(),
+              });
+            } else if (pyRes.streak_celebration) {
+              showMascotCelebration({
+                kicker: `¡Racha de ${pyRes.streak_no_hint} sin pistas!`,
+                title: `¡Imparable, ${trainer}!`,
+                message: `Completaste ${pyRes.streak_no_hint} respuestas correctas consecutivas en Python POO sin pedir ninguna pista. ¡Tu PyMon evoluciona contigo!`,
+                stats: `Racha actual: ${pyRes.streak_no_hint} · Puntaje: ${serverRes.session.puntaje} / 3000 pts`,
+                onContinue: () => {
+                  btnNext.hidden = false;
+                  btnNext.focus();
+                },
+              });
+            } else {
+              btnNext.hidden = false;
+              btnNext.focus();
+            }
+          }
+        } catch (err) {
+          if (err?.status === 409 && (err.data?.timed_out || err.data?.finished || err.data?.session?.estado === "tiempo_agotado" || err.data?.session?.estado === "finalizado")) {
+            closeEndedSession(
+              err.data.session,
+              err.data.ranking,
+              err.data.grade_config,
+              err.data?.finished || err.data?.session?.estado === "finalizado" ? "manual" : "timeout"
+            );
+            return;
+          }
+          if (err?.status === 409 && err.data?.session) {
+            lastAuthoritativeSession = err.data.session;
+            const syncRes = JSON.parse(window.__pySyncSession(JSON.stringify(err.data.session)));
+            renderSessionProgress(err.data.session);
+            applyGradeConfig(err.data.grade_config);
+            renderRanking(err.data.ranking);
+            applySyncedState(syncRes, true);
+            feedbackBox.hidden = false;
+            feedbackBox.className = "feedback-box err";
+            feedbackBox.textContent = err.message || "Estado resincronizado para evitar puntajes duplicados.";
+          } else {
+            if (lastAuthoritativeSession) {
+              window.__pySyncSession(JSON.stringify(lastAuthoritativeSession));
+              renderSessionProgress(lastAuthoritativeSession);
+            }
+            feedbackBox.hidden = false;
+            feedbackBox.className = "feedback-box err";
+            feedbackBox.textContent = "Error de conexión al guardar en el servidor. Tu puntaje no cambió; intenta nuevamente.";
+          }
+        } finally {
+          isSubmitting = false;
+          if (!sessionCompleted) {
+            btnNext.disabled = false;
+            if (!challengeSolved) {
+              btnSubmit.disabled = false;
+              btnHint.disabled = hintUsedForCurrent;
+            }
+          }
+        }
+      }
+
+      answerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        submitCurrentAnswer();
+      });
+
+      // Bloqueo estricto de copiar, cortar, pegar, arrastrar y menú contextual en el editor de código
+      const EDITOR_NO_PASTE_MSG = "No está permitido copiar, cortar, pegar ni arrastrar texto en el editor de código.";
+      for (const evtName of ["paste", "copy", "cut", "drop", "dragover", "contextmenu"]) {
+        codeInput.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          showSecurityNotice(EDITOR_NO_PASTE_MSG);
+        });
+      }
+
+      codeInput.addEventListener("beforeinput", (e) => {
+        if (
+          ["insertFromPaste", "insertFromPasteAsQuotation", "insertFromDrop", "insertFromYank", "deleteByCut"].includes(
+            e.inputType
+          )
+        ) {
+          e.preventDefault();
+          showSecurityNotice(EDITOR_NO_PASTE_MSG);
+        }
+      });
+
+      // Auto-indentación inteligente con Enter, bloqueo de atajos de portapapeles y envío con Ctrl+Enter
+      codeInput.addEventListener("keydown", (e) => {
+        if (e.isComposing) return;
+        const lowerKey = String(e.key || "").toLowerCase();
+        if (
+          ((e.ctrlKey || e.metaKey) && ["c", "v", "x"].includes(lowerKey)) ||
+          ((e.shiftKey || e.ctrlKey) && e.key === "Insert")
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          showSecurityNotice(EDITOR_NO_PASTE_MSG);
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          if (!btnSubmit.disabled) submitCurrentAnswer();
+          return;
+        }
+        if (e.key === "Enter" && !e.shiftKey && !e.altKey) {
+          const start = codeInput.selectionStart;
+          const end = codeInput.selectionEnd;
+          const val = codeInput.value;
+          const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+          const currentLine = val.slice(lineStart, start);
+          const indentMatch = currentLine.match(/^[ ]*/);
+          const baseIndent = indentMatch ? indentMatch[0] : "";
+          const extraIndent = currentLine.trimEnd().endsWith(":") ? "    " : "";
+          e.preventDefault();
+          const insertText = "\n" + baseIndent + extraIndent;
+          codeInput.setRangeText(insertText, start, end, "end");
+        }
+      });
+
+      btnHint.addEventListener("click", async () => {
+        if (
+          isSubmitting ||
+          isHintSubmitting ||
+          isAdvancing ||
+          challengeSolved ||
+          !currentSessionId ||
+          !currentChallenge ||
+          hintUsedForCurrent
+        ) {
+          return;
+        }
+        isHintSubmitting = true;
+        btnHint.disabled = true;
+        btnNext.disabled = true;
+        try {
+          const pyRaw = window.__pyUseHint(currentSessionId, currentChallenge.id);
+          const pyRes = JSON.parse(pyRaw);
+          if (!pyRes.ok || pyRes.ignored) return;
+
+          const serverRes = await apiJson(`/api/sessions/${encodeURIComponent(currentSessionId)}`, {
+            method: "PATCH",
+            headers: sessionHeaders(),
+            body: JSON.stringify({
+              action: pyRes.action,
+              salidas_foco: securityViolations,
+            }),
+          });
+
+          lastAuthoritativeSession = serverRes.session;
+          const syncRes = JSON.parse(window.__pySyncSession(JSON.stringify(serverRes.session)));
+
+          hintUsedForCurrent = true;
+          btnHint.disabled = true;
+          renderSessionProgress(serverRes.session);
+          updateStreakUI(syncRes.streak_no_hint || 0);
+          applyGradeConfig(serverRes.grade_config);
+          syncTimerFromSession(serverRes.session);
+          renderRanking(serverRes.ranking);
+
+          hintBox.hidden = false;
+          hintBox.innerHTML = `<strong>Pista (−35 pts · racha reiniciada):</strong> ${pyRes.hint_html}`;
+        } catch (err) {
+          if (err?.status === 409 && (err.data?.timed_out || err.data?.finished || err.data?.session?.estado === "tiempo_agotado" || err.data?.session?.estado === "finalizado")) {
+            closeEndedSession(
+              err.data.session,
+              err.data.ranking,
+              err.data.grade_config,
+              err.data?.finished || err.data?.session?.estado === "finalizado" ? "manual" : "timeout"
+            );
+            return;
+          }
+          if (err?.status === 409 && err.data?.session) {
+            lastAuthoritativeSession = err.data.session;
+            const syncRes = JSON.parse(window.__pySyncSession(JSON.stringify(err.data.session)));
+            renderSessionProgress(err.data.session);
+            applyGradeConfig(err.data.grade_config);
+            renderRanking(err.data.ranking);
+            applySyncedState(syncRes, true);
+          } else {
+            if (lastAuthoritativeSession) {
+              window.__pySyncSession(JSON.stringify(lastAuthoritativeSession));
+              renderSessionProgress(lastAuthoritativeSession);
+            }
+            feedbackBox.hidden = false;
+            feedbackBox.className = "feedback-box err";
+            feedbackBox.textContent = "Error de conexión al pedir pista. Tu puntaje no cambió; intenta nuevamente.";
+          }
+        } finally {
+          isHintSubmitting = false;
+          if (!sessionCompleted) {
+            btnNext.disabled = false;
+            if (!hintUsedForCurrent && !challengeSolved) {
+              btnHint.disabled = false;
+            }
+          }
+        }
+      });
+
+      btnNext.addEventListener("click", () => {
+        advanceToNextChallenge();
+      });
+
+      btnFinishGame.addEventListener("click", () => {
+        if (!currentSessionId || sessionCompleted || isFinishing || isTimingOut) return;
+        const puntajeActual = Number(lastAuthoritativeSession?.puntaje ?? 0);
+        const notaActual = computeChileGrade(puntajeActual, lastAuthoritativeSession?.nota_chile);
+        finishDialogStats.textContent = `Puntaje actual: ${puntajeActual} pts · Nota: ${notaActual}`;
+        btnCancelFinish.disabled = false;
+        btnConfirmFinish.disabled = false;
+        if (!finishGameDialog.open) {
+          finishGameDialog.showModal();
+        }
+      });
+
+      btnCancelFinish.addEventListener("click", () => {
+        if (finishGameDialog.open) finishGameDialog.close();
+      });
+
+      btnConfirmFinish.addEventListener("click", async () => {
+        if (isFinishing || isTimingOut || !currentSessionId || sessionCompleted) return;
+        isFinishing = true;
+        btnCancelFinish.disabled = true;
+        btnConfirmFinish.disabled = true;
+        btnFinishGame.disabled = true;
+        btnSubmit.disabled = true;
+        btnHint.disabled = true;
+        btnNext.disabled = true;
+        try {
+          const res = await apiJson(`/api/sessions/${encodeURIComponent(currentSessionId)}`, {
+            method: "PATCH",
+            headers: sessionHeaders(),
+            body: JSON.stringify({
+              action: { type: "finish" },
+              salidas_foco: securityViolations,
+            }),
+          });
+          if (finishGameDialog.open) finishGameDialog.close();
+          closeEndedSession(res.session, res.ranking, res.grade_config, "manual");
+        } catch (err) {
+          if (finishGameDialog.open) finishGameDialog.close();
+          if (err?.status === 409 && err.data?.session && ["tiempo_agotado", "finalizado", "completado"].includes(err.data.session.estado)) {
+            closeEndedSession(
+              err.data.session,
+              err.data.ranking,
+              err.data.grade_config,
+              err.data.session.estado === "finalizado" ? "manual" : "timeout"
+            );
+            return;
+          }
+          feedbackBox.hidden = false;
+          feedbackBox.className = "feedback-box err";
+          feedbackBox.textContent = "Error de conexión al terminar el juego. Intenta de nuevo para guardar tu puntaje y nota.";
+          if (!sessionCompleted) {
+            btnFinishGame.disabled = false;
+            btnNext.disabled = false;
+            if (!challengeSolved) {
+              btnSubmit.disabled = false;
+              btnHint.disabled = hintUsedForCurrent;
+            }
+          }
+        } finally {
+          isFinishing = false;
+          btnCancelFinish.disabled = false;
+          btnConfirmFinish.disabled = false;
+        }
+      });
+
+      btnCelebrationContinue.addEventListener("click", async () => {
+        await closeTopLayer(celebrationDialog);
+        if (typeof pendingCelebrationAction === "function") {
+          const fn = pendingCelebrationAction;
+          pendingCelebrationAction = null;
+          fn();
+        }
+      });
+
+      // Historial SQLite compartido (solo lectura y exportación)
+      function renderHistoryRows(rows) {
+        historyTbody.innerHTML = "";
+        if (!Array.isArray(rows) || rows.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 9;
+          td.textContent = "Todavía no hay sesiones registradas en SQLite.";
+          tr.appendChild(td);
+          historyTbody.appendChild(tr);
+          return;
+        }
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+          const cells = [
+            String(r.fecha_hora).replace("T", " ").slice(0, 19),
+            String(r.id_sesion).slice(0, 8),
+            r.jugador,
+            `Nivel ${r.nivel_actual}`,
+            `${r.puntaje} pts`,
+            Number(r.nota_chile ?? 1.0).toFixed(1),
+            `${r.aciertos} / ${r.errores}`,
+            String(r.salidas_foco ?? 0),
+            r.estado,
+          ];
+          cells.forEach((val, idx) => {
+            const el = idx === 0 ? document.createElement("th") : document.createElement("td");
+            if (idx === 0) el.scope = "row";
+            el.textContent = val;
+            tr.appendChild(el);
+          });
+          historyTbody.appendChild(tr);
+        }
+      }
+
+      btnHistory.addEventListener("click", async () => {
+        const res = await apiJson("/api/history");
+        renderHistoryRows(res.history);
+        historyDialog.showModal();
+      });
+    })();
+  </script>
+
+  <!-- Motor Python en PyScript: Python 3 POO + Evaluador AST + 60 retos -->
+  <script type="py" src="/engine.py"></script>
+</body>
+</html>

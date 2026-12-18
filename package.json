@@ -1,0 +1,10 @@
+{
+  "name": "python-oop-quest-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego interactivo multiusuario estilo RPG colorido para aprender Programación Orientada a Objetos (POO) en Python 3 con PyScript, animación de mascota por racha/nivel y ranking compartido en SQLite + SSE.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
