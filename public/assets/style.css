@@ -1412,6 +1412,116 @@
       }
     }
 
+    /* Diálogo splash inicial */
+    .splash-dialog {
+      max-inline-size: min(560px, calc(100vw - 2rem));
+      border: 3px solid var(--poke-yellow);
+      background: linear-gradient(160deg, var(--surface), var(--surface-alt));
+      overflow: hidden;
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.25s;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      transition-behavior: allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .splash-dialog {
+        transform: scale(0.94) translateY(10px);
+      }
+    }
+
+    :is(.splash-dialog[open]):where(:not([data-closing])) {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: scale(1) translateY(0);
+
+        @starting-style {
+          transform: scale(0.94) translateY(10px);
+        }
+      }
+    }
+
+    .splash-dialog::backdrop {
+      background-color: rgba(15, 23, 42, 0);
+      transition-property: background-color, display, overlay;
+      transition-duration: 0.25s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    :is(.splash-dialog[open]):where(:not([data-closing]))::backdrop {
+      background-color: rgba(10, 15, 36, 0.8);
+
+      @starting-style {
+        background-color: rgba(15, 23, 42, 0);
+      }
+    }
+
+    .splash-banner-img {
+      display: block;
+      inline-size: 100%;
+      block-size: clamp(170px, 32vw, 260px);
+      object-fit: cover;
+      border-block-end: 3px solid var(--poke-yellow);
+    }
+
+    .splash-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.7rem;
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 1.3rem;
+      line-height: 1.25;
+    }
+
+    .splash-status-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--fg);
+    }
+
+    .splash-spinner {
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      border-block-start-color: var(--poke-red);
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .splash-dialog[open] .splash-spinner {
+        animation: starburst-spin 0.85s linear infinite;
+      }
+    }
+
+    .splash-hint {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .splash-progress {
+      inline-size: 100%;
+      max-inline-size: 360px;
+    }
+
     /* Modo seguro / examen */
     body {
       user-select: none;

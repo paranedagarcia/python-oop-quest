@@ -776,7 +776,7 @@ CHALLENGES = [
             "Un diccionario global compartido por todos los módulos.",
         ],
         "answer_index": 1,
-        "hint": "Cuando llamas <code>pikachu.atacar()</code>, Python pasa automáticamente <code>pikachu</code> como primer argumento.",
+        "hint": "Piensa qué pasa automáticamente como primer argumento cuando invocas un método directamente sobre un objeto ya creado.",
         "explanation": "<code>self</code> apunta a la instancia receptora del método, permitiendo leer y modificar sus atributos.",
     },
     {
@@ -800,7 +800,7 @@ CHALLENGES = [
             "        self.tipo = ___\n"
         ),
         "test_fn": _test_criatura_basica,
-        "hint": "Asigna <code>self.nombre = nombre</code> y <code>self.tipo = tipo</code> dentro de <code>__init__</code>.",
+        "hint": "Dentro del constructor, vincula cada dato recibido como parámetro a un atributo perteneciente a la instancia usando la referencia al propio objeto.",
         "explanation": "El método inicializador <code>__init__</code> configura los atributos propios de cada nueva instancia.",
     },
     {
@@ -823,7 +823,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_pocion,
-        "hint": "Declara el parámetro <code>curacion=20</code> y guárdalo en <code>self.curacion</code>.",
+        "hint": "Recuerda cómo se declaran valores por defecto en la firma de un método en Python y asegúrate de almacenar ambos parámetros en la instancia.",
         "explanation": "Los parámetros por defecto en <code>__init__</code> permiten crear objetos con valores iniciales opcionales.",
     },
     {
@@ -840,7 +840,7 @@ CHALLENGES = [
             "Se ejecuta una única vez al definir el bloque <code>class</code>.",
         ],
         "answer_index": 2,
-        "hint": "Si intentas retornar un valor distinto de <code>None</code> en <code>__init__</code>, Python lanza <code>TypeError</code>.",
+        "hint": "Analiza la diferencia entre crear la instancia e inicializarla, y piensa qué ocurre si el inicializador intenta devolver un valor distinto del vacío.",
         "explanation": "<code>__init__</code> inicializa el objeto recién creado y no retorna ningún valor (<code>None</code>).",
     },
     {
@@ -866,7 +866,7 @@ CHALLENGES = [
             "        return ___\n"
         ),
         "test_fn": _test_saludador,
-        "hint": "Usa un f-string retornando exactamente <code>f\"¡Hola, soy {self.nombre}!\"</code>.",
+        "hint": "Un método de instancia puede leer los atributos guardados en <code>self</code> e interpolarlos dentro de una cadena formateada antes de devolverla.",
         "explanation": "Los métodos leen los atributos del objeto mediante <code>self</code>.",
     },
     {
@@ -895,7 +895,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_mascota_nivel,
-        "hint": "Ejecuta <code>self.nivel += 1</code> y retorna <code>self.nivel</code>.",
+        "hint": "Para modificar el estado interno de un objeto, actualiza su atributo numérico en el método y devuelve el nuevo valor resultante.",
         "explanation": "Los métodos pueden actualizar el estado del propio objeto a lo largo de su ciclo de vida.",
     },
     {
@@ -919,7 +919,7 @@ CHALLENGES = [
             "        self.color = color\n"
         ),
         "test_fn": _test_capsula,
-        "hint": "Declara <code>material = 'Metal'</code> directamente dentro del cuerpo de <code>class Capsula:</code>, fuera de <code>__init__</code>.",
+        "hint": "Piensa en la diferencia de ubicación dentro de la clase entre un dato compartido por todas las instancias y uno propio de cada objeto.",
         "explanation": "Los atributos de clase se comparten entre todas las instancias salvo que se sombreen.",
     },
     {
@@ -936,7 +936,7 @@ CHALLENGES = [
             "Lanza <code>AttributeError</code>.",
         ],
         "answer_index": 0,
-        "hint": "Asignar sobre <code>instancia.attr</code> crea o modifica un atributo en el diccionario propio de esa instancia.",
+        "hint": "Recuerda cómo funciona la asignación sobre un objeto: escribir un atributo en una instancia concreta no necesariamente altera el atributo compartido de la clase.",
         "explanation": "<code>c1.material = ...</code> sombra el atributo de clase solo para <code>c1</code>; para modificar el de la clase se usa <code>Capsula.material = ...</code>.",
     },
     {
@@ -962,7 +962,7 @@ CHALLENGES = [
             "        self.hp = ___\n"
         ),
         "test_fn": _test_luchador_dano,
-        "hint": "Usa <code>max(0, self.hp - dano)</code> para garantizar que el HP nunca sea negativo.",
+        "hint": "Tras restar el daño al atributo de vida, aplica un límite inferior para evitar que el valor quede por debajo de cero.",
         "explanation": "Proteger invariantes dentro de los métodos mantiene consistente el estado del objeto.",
     },
     {
@@ -988,7 +988,7 @@ CHALLENGES = [
             "        return ___\n"
         ),
         "test_fn": _test_combatiente_debilitado,
-        "hint": "Basta con retornar directamente la expresión booleana <code>self.hp &lt;= 0</code>.",
+        "hint": "Una expresión de comparación en Python ya produce directamente un booleano que puedes devolver desde el método.",
         "explanation": "Los métodos predicado encapsulan reglas de estado con nombres expresivos.",
     },
     {
@@ -1016,7 +1016,7 @@ CHALLENGES = [
             "        return ___\n"
         ),
         "test_fn": _test_medalla_str,
-        "hint": "<code>str(medalla)</code> y <code>print(medalla)</code> invocan automáticamente <code>__str__</code>.",
+        "hint": "Recuerda qué método especial invoca Python automáticamente cuando conviertes un objeto a texto legible o lo imprimes.",
         "explanation": "<code>__str__</code> define la representación amigable orientada al usuario final.",
     },
     {
@@ -1033,7 +1033,7 @@ CHALLENGES = [
             "Son idénticos en todos los casos posibles.",
         ],
         "answer_index": 1,
-        "hint": "Piensa qué pasa si <code>Dragon</code> hereda de <code>Criatura</code>.",
+        "hint": "Piensa en cómo se comporta cada comprobación cuando el objeto pertenece a una subclase que hereda de la clase consultada.",
         "explanation": "<code>isinstance()</code> respeta el polimorfismo y la jerarquía de herencia.",
     },
     {
@@ -1063,7 +1063,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_mochila,
-        "hint": "Inicializa <code>self.objetos = []</code> en <code>__init__</code> (nunca como atributo de clase) para que cada mochila tenga su propia lista.",
+        "hint": "Para evitar que varias instancias compartan la misma colección mutable, inicializa la lista dentro del constructor y usa los métodos estándar de listas.",
         "explanation": "Declarar colecciones mutables dentro de <code>__init__</code> evita que distintas instancias compartan la misma lista.",
     },
     {
@@ -1089,7 +1089,7 @@ CHALLENGES = [
             "        # Incrementa el contador de la clase\n"
         ),
         "test_fn": _test_entrenador_contador,
-        "hint": "Usa <code>Entrenador.total += 1</code> dentro de <code>__init__</code> (no <code>self.total += 1</code>, que crearía un atributo de instancia).",
+        "hint": "Para llevar un contador compartido entre todas las instancias, asegúrate de incrementar el atributo a nivel de la clase y no crear una copia local en la instancia.",
         "explanation": "Modificar <code>Clase.atributo</code> actualiza el estado compartido de toda la clase.",
     },
     {
@@ -1119,7 +1119,7 @@ CHALLENGES = [
             "        objetivo.hp = ___\n"
         ),
         "test_fn": _test_monstruo_atacar,
-        "hint": "Actualiza <code>objetivo.hp = max(0, objetivo.hp - self.ataque)</code>.",
+        "hint": "Un método puede recibir otro objeto como parámetro, consultar sus atributos y modificarlos respetando el tope mínimo permitido.",
         "explanation": "En POO los objetos colaboran pasándose referencias entre sí como argumentos.",
     },
     {
@@ -1136,7 +1136,7 @@ CHALLENGES = [
             "Lanza <code>TypeError</code>.",
         ],
         "answer_index": 2,
-        "hint": "El operador <code>is</code> compara identidad en memoria, no igualdad de clase.",
+        "hint": "Distingue entre pertenecer a la misma clase y ocupar exactamente la misma dirección de memoria; recuerda qué evalúa el operador de identidad.",
         "explanation": "Cada llamada a <code>Criatura()</code> crea una instancia nueva con identidad única.",
     },
     {
@@ -1162,7 +1162,7 @@ CHALLENGES = [
             "        return ___\n"
         ),
         "test_fn": _test_circulo,
-        "hint": "El módulo <code>math</code> ya está disponible: retorna <code>math.pi * self.radio ** 2</code>.",
+        "hint": "El módulo <code>math</code> ya está importado en el entorno; combínalo con el atributo del radio elevado al cuadrado dentro del método.",
         "explanation": "Los métodos pueden combinar sus atributos internos con utilidades de la biblioteca estándar.",
     },
     {
@@ -1190,7 +1190,7 @@ CHALLENGES = [
             "        self.hp = ___\n"
         ),
         "test_fn": _test_sanable,
-        "hint": "Usa <code>min(self.hp_max, self.hp + puntos)</code>.",
+        "hint": "Al sumar los puntos de curación, aplica un límite superior usando el atributo de vida máxima para que el valor no se desborde.",
         "explanation": "<code>min()</code> garantiza que la salud nunca supere su máximo permitido.",
     },
     {
@@ -1207,7 +1207,7 @@ CHALLENGES = [
             "<code>super.recalcular()</code>.",
         ],
         "answer_index": 2,
-        "hint": "En Python siempre es explícito mediante el primer parámetro de instancia.",
+        "hint": "En Python, las referencias a otros métodos o atributos de la misma instancia siempre requieren el prefijo explícito del primer parámetro del método.",
         "explanation": "<code>self.recalcular()</code> busca y ejecuta el método en el contexto de la instancia actual.",
     },
     {
@@ -1239,7 +1239,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_criatura_exp,
-        "hint": "Suma <code>self.exp += puntos</code> y calcula el nivel derivándolo con <code>1 + (self.exp // 100)</code>.",
+        "hint": "Acumula la experiencia en un atributo de instancia y deriva el nivel usando división entera por bloques de 100 puntos partiendo desde el nivel inicial.",
         "explanation": "Derivar propiedades como <code>nivel()</code> desde la experiencia evita estados desincronizados.",
     },
 
@@ -1258,7 +1258,7 @@ CHALLENGES = [
             "Lo elimina y solo permite acceder desde C.",
         ],
         "answer_index": 0,
-        "hint": "El patrón de <em>name mangling</em> antepone un guion bajo seguido del nombre de la clase.",
+        "hint": "Recuerda que Python transforma los identificadores con doble guion bajo inicial anteponiendo un prefijo basado en el nombre de la clase.",
         "explanation": "Los atributos con doble guion bajo inicial (sin doble final) se renombran a <code>_NombreClase__atributo</code> para evitar colisiones en subclases.",
     },
     {
@@ -1291,7 +1291,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_rectangulo_prop,
-        "hint": "Decora ambos métodos con <code>@property</code> para acceder como <code>r.area</code> sin paréntesis.",
+        "hint": "El decorador de propiedades permite exponer métodos de cálculo como atributos de solo lectura sin necesidad de usar paréntesis al consultarlos.",
         "explanation": "<code>@property</code> permite exponer cálculos dinámicos con sintaxis limpia de atributo.",
     },
     {
@@ -1327,7 +1327,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_termometro,
-        "hint": "Asignar <code>self.celsius = celsius</code> en <code>__init__</code> reutiliza automáticamente la validación del <code>setter</code>.",
+        "hint": "Si asignas el valor inicial a través de la propiedad dentro del constructor, la validación definida en el setter se ejecutará automáticamente desde la creación.",
         "explanation": "Los setters de propiedades validan asignaciones sin cambiar la interfaz pública.",
     },
     {
@@ -1358,7 +1358,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_desde_texto,
-        "hint": "Separa con <code>cadena.split(':')</code> y construye la instancia llamando a <code>cls(nombre, int(nivel))</code>.",
+        "hint": "Divide la cadena usando el separador, convierte el segmento numérico a entero y usa el primer parámetro del método de clase para instanciar.",
         "explanation": "<code>@classmethod</code> recibe la clase (<code>cls</code>) como primer parámetro, ideal para fábricas y constructores alternativos.",
     },
     {
@@ -1375,7 +1375,7 @@ CHALLENGES = [
             "<code>@staticmethod</code> modifica automáticamente los atributos de instancia.",
         ],
         "answer_index": 0,
-        "hint": "Piensa qué firma recibe cada decorador: <code>def f(cls, ...):</code> vs <code>def f(...):</code>.",
+        "hint": "Compara qué argumento implícito inyecta Python automáticamente en cada uno de estos dos decoradores al invocarlos.",
         "explanation": "<code>@classmethod</code> conoce la clase invocadora (<code>cls</code>), mientras <code>@staticmethod</code> es una función utilitaria agrupada en el namespace de la clase.",
     },
     {
@@ -1403,7 +1403,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_calculadora_dano,
-        "hint": "No incluyas <code>self</code> ni <code>cls</code> en la firma de un <code>@staticmethod</code>.",
+        "hint": "Un método estático se comporta como una función utilitaria agrupada en la clase: no recibe referencia de instancia ni de clase en su firma.",
         "explanation": "<code>@staticmethod</code> agrupa lógica pura relacionada conceptualmente con la clase.",
     },
     {
@@ -1428,7 +1428,7 @@ CHALLENGES = [
             "        self.mana = mana\n"
         ),
         "test_fn": _test_mago_super,
-        "hint": "Delega <code>nombre</code> y <code>hp</code> con <code>super().__init__(nombre, hp)</code>.",
+        "hint": "En la subclase, delega la inicialización de los atributos heredados a la clase base con <code>super()</code> y luego guarda el atributo adicional.",
         "explanation": "<code>super()</code> reutiliza la inicialización de la clase padre sin duplicar código.",
     },
     {
@@ -1457,7 +1457,7 @@ CHALLENGES = [
             "        return ___\n"
         ),
         "test_fn": _test_animal_sonido,
-        "hint": "Redefine el método <code>sonido(self)</code> en ambas subclases heredando <code>__init__</code> de <code>Animal</code>.",
+        "hint": "Ambas subclases heredan automáticamente el constructor de la clase padre; solo necesitas redefinir el método de sonido en cada una.",
         "explanation": "Las subclases especializan el comportamiento heredado redefiniendo métodos con la misma firma.",
     },
     {
@@ -1474,7 +1474,7 @@ CHALLENGES = [
             "Que solo las clases con <code>__init__</code> pueden pasarse a funciones.",
         ],
         "answer_index": 1,
-        "hint": "'Si camina como un pato y grazna como un pato, es un pato'.",
+        "hint": "Piensa en la conocida frase sobre reconocer un pato por cómo camina y suena, en lugar de revisar su árbol genealógico.",
         "explanation": "El duck typing permite polimorfismo flexible sin requerir una jerarquía común estricta.",
     },
     {
@@ -1491,7 +1491,7 @@ CHALLENGES = [
         ),
         "starter": "def ejecutar_turno(unidades):\n    return sum(___)\n",
         "test_fn": _test_ejecutar_turno,
-        "hint": "Itera sobre <code>unidades</code> invocando <code>u.atacar()</code> en cada elemento.",
+        "hint": "Aprovecha el polimorfismo: recorre la colección invocando el mismo método en cada unidad sin comprobar su tipo concreto, y acumula el total.",
         "explanation": "El código cliente trata uniformemente a cualquier objeto que cumpla el protocolo <code>.atacar()</code>.",
     },
     {
@@ -1525,7 +1525,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_composicion_guerrero,
-        "hint": "Guarda la instancia <code>ataque</code> en <code>self.ataque</code> y lee <code>self.ataque.nombre</code> y <code>self.ataque.poder</code>.",
+        "hint": "Guarda el objeto recibido como atributo de la instancia compuesta y accede a sus propiedades internas mediante encadenamiento de atributos.",
         "explanation": "La composición modela relaciones <em>tiene un</em> delegando responsabilidades en objetos colaboradores.",
     },
     {
@@ -1555,7 +1555,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_equipo_len_contains,
-        "hint": "Delega ambos métodos en <code>len(self.miembros)</code> y <code>item in self.miembros</code>.",
+        "hint": "Implementa los métodos especiales de tamaño y pertenencia delegando directamente sobre la lista interna de miembros.",
         "explanation": "Los métodos dunder de contenedor integran clases propias con funciones y operadores nativos.",
     },
     {
@@ -1572,7 +1572,7 @@ CHALLENGES = [
             "Si defines <code>__str__</code>, Python genera automáticamente un <code>__repr__</code> personalizado.",
         ],
         "answer_index": 0,
-        "hint": "Si una clase solo define <code>__repr__</code>, Python también lo usa como respaldo cuando llamas <code>str(obj)</code>.",
+        "hint": "Piensa a qué audiencia está dirigida cada representación: una orientada a depuración y desarrollo, y otra a la presentación legible para el usuario final.",
         "explanation": "<code>__repr__</code> se orienta a desarrolladores e inspección en consola; <code>__str__</code> a presentación legible.",
     },
     {
@@ -1604,7 +1604,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_carta_eq_lt,
-        "hint": "Implementa <code>__lt__</code> devolviendo <code>self.poder &lt; other.poder</code> (validando <code>isinstance(other, Carta)</code>).",
+        "hint": "Implementa los métodos especiales de igualdad y comparación estricta comparando el atributo de poder; si el otro objeto no es compatible, puedes devolver <code>NotImplemented</code>.",
         "explanation": "<code>sorted()</code> utiliza el operador menor que (<code>__lt__</code>) para comparar objetos.",
     },
     {
@@ -1634,7 +1634,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_energia_add_eq,
-        "hint": "<code>__add__</code> debe retornar una nueva instancia de <code>Energia</code> sin mutar las originales.",
+        "hint": "Al sobrecargar la suma, combina los valores de ambos operandos para construir y devolver una nueva instancia sin modificar las existentes.",
         "explanation": "La sobrecarga de operadores permite expresar combinaciones algebraicas de objetos de dominio.",
     },
     {
@@ -1666,7 +1666,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_billetera_excepcion,
-        "hint": "Hereda de <code>Exception</code> y usa <code>raise SaldoInsuficienteError(...)</code> cuando falten monedas.",
+        "hint": "Crea una subclase sencilla de <code>Exception</code> y lánzala en el método cuando el monto solicitado supere los fondos disponibles antes de descontar.",
         "explanation": "Las excepciones propias comunican errores de negocio con claridad al código llamador.",
     },
     {
@@ -1683,7 +1683,7 @@ CHALLENGES = [
             "Nunca; la herencia siempre produce menos código y menos acoplamiento.",
         ],
         "answer_index": 0,
-        "hint": "Ejemplo: un <code>Entrenador</code> <em>tiene una</em> <code>Mochila</code> (no <em>es una</em> mochila).",
+        "hint": "Contrasta las relaciones 'es un' frente a 'tiene un' y piensa cuál ofrece mayor flexibilidad para intercambiar piezas.",
         "explanation": "Favorecer la composición evita jerarquías frágiles y facilita reutilizar y probar componentes.",
     },
     {
@@ -1711,7 +1711,7 @@ CHALLENGES = [
             "        return ___\n"
         ),
         "test_fn": _test_punto_repr,
-        "hint": "Retorna <code>f\"Punto(x={self.x!r}, y={self.y!r})\"</code>.",
+        "hint": "Construye una cadena formateada que muestre el nombre de la clase y sus atributos nombrados usando la representación fiel de cada valor.",
         "explanation": "Un buen <code>__repr__</code> reproduce una llamada válida para reconstruir el objeto.",
     },
     {
@@ -1728,7 +1728,7 @@ CHALLENGES = [
             "<code>(False, False)</code>",
         ],
         "answer_index": 2,
-        "hint": "<code>isinstance</code> verifica objetos contra clases (incluyendo ancestros); <code>issubclass</code> verifica relación entre clases.",
+        "hint": "Ten en cuenta que ambas funciones contemplan la jerarquía completa de herencia, no solo la clase directa, diferenciándose en si el primer argumento es instancia o clase.",
         "explanation": "Como <code>Dragon</code> hereda de <code>Criatura</code>, tanto la instancia como la subclase cumplen la relación.",
     },
     {
@@ -1758,7 +1758,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_cofre_privado,
-        "hint": "Usa nombres con doble guion bajo (<code>self.__clave</code> y <code>self.__tesoro</code>) para aplicar <em>name mangling</em>.",
+        "hint": "Utiliza atributos con doble guion bajo inicial para activar <em>name mangling</em> y verifica la clave recibida antes de devolver el tesoro o lanzar la excepción.",
         "explanation": "Ocultar los detalles internos obliga a interactuar mediante la interfaz controlada <code>abrir()</code>.",
     },
 
@@ -1777,7 +1777,7 @@ CHALLENGES = [
             "El método se hereda como atributo estático.",
         ],
         "answer_index": 0,
-        "hint": "El error aparece en tiempo de instanciación cuando quedan métodos abstractos sin sobrescribir.",
+        "hint": "Piensa en qué momento comprueba Python si una subclase implementó todos los métodos obligatorios heredados de una clase abstracta.",
         "explanation": "<code>ABC</code> impide crear instancias concretas hasta que todos los métodos abstractos estén implementados.",
     },
     {
@@ -1809,7 +1809,7 @@ CHALLENGES = [
             "    ...\n"
         ),
         "test_fn": _test_figura_abc,
-        "hint": "<code>Figura</code> debe heredar de <code>ABC</code> y decorar <code>area</code> con <code>@abstractmethod</code>.",
+        "hint": "Hereda la clase base desde <code>ABC</code>, marca el método obligatorio con el decorador abstracto y proporciona su implementación concreta en la subclase.",
         "explanation": "Las clases abstractas definen contratos formales verificados por Python.",
     },
     {
@@ -1836,7 +1836,7 @@ CHALLENGES = [
             "    ...\n"
         ),
         "test_fn": _test_mixin_etiqueta,
-        "hint": "<code>type(self).__name__</code> obtiene el nombre real de la clase concreta que usa el mixin.",
+        "hint": "Recuerda que puedes consultar dinámicamente el nombre de la clase real de una instancia a través de su tipo en tiempo de ejecución.",
         "explanation": "Un mixin aporta capacidades reutilizables transversales sin construir jerarquías rígidas.",
     },
     {
@@ -1868,7 +1868,7 @@ CHALLENGES = [
             "    pass\n"
         ),
         "test_fn": _test_herencia_cooperativa,
-        "hint": "Al usar <code>super().calcular(x)</code> en ambas clases, <code>Pipeline().calcular(5)</code> recorre <code>Suma10 -> Duplica -> Base</code> dando <code>(5 * 2) + 10 = 20</code>.",
+        "hint": "En herencia múltiple cooperativa, cada clase intermedia delega el cálculo al siguiente eslabón de la cadena usando <code>super()</code> y aplica su transformación sobre ese resultado.",
         "explanation": "<code>super()</code> delega en el siguiente eslabón del MRO, no necesariamente en el padre directo.",
     },
     {
@@ -1885,7 +1885,7 @@ CHALLENGES = [
             "<code>D -> A -> B -> C -> object</code>",
         ],
         "answer_index": 1,
-        "hint": "En C3, el ancestro común <code>A</code> se visita después de haber visitado todas las subclases que heredan de él.",
+        "hint": "En la linealización C3, se respeta el orden local de padres y un ancestro común solo aparece después de todas las subclases que heredan de él.",
         "explanation": "El MRO C3 preserva el orden local de padres (<code>B</code> antes que <code>C</code>) y posterga el ancestro común <code>A</code>.",
     },
     {
@@ -1917,7 +1917,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_dataclass_estadistica,
-        "hint": "<code>__post_init__</code> se ejecuta justo después del <code>__init__</code> generado por <code>@dataclass</code>.",
+        "hint": "El gancho post-inicialización de las dataclasses se ejecuta justo después del constructor autogenerado y es el lugar adecuado para validar invariantes.",
         "explanation": "<code>__post_init__</code> permite validar invariantes en dataclasses inmutables sin escribir el constructor manualmente.",
     },
     {
@@ -1944,7 +1944,7 @@ CHALLENGES = [
             "    habilidades: list = ___\n"
         ),
         "test_fn": _test_pokedex_entry,
-        "hint": "Usa <code>field(default_factory=list)</code> para evitar compartir la lista entre instancias.",
+        "hint": "Cuando una dataclass necesita un valor por defecto mutable, usa una fábrica de valores por defecto del módulo <code>dataclasses</code> para que no se comparta entre instancias.",
         "explanation": "<code>order=True</code> genera <code>&lt;, &lt;=, &gt;, &gt;=</code> comparando campos en orden de declaración.",
     },
     {
@@ -1970,7 +1970,7 @@ CHALLENGES = [
             "        self.y = y\n"
         ),
         "test_fn": _test_slots_coordenada,
-        "hint": "Declara <code>__slots__ = ('x', 'y')</code> en el cuerpo de la clase.",
+        "hint": "Define en el cuerpo de la clase el atributo especial que restringe los nombres de atributos permitidos mediante una tupla de cadenas.",
         "explanation": "<code>__slots__</code> fija los atributos permitidos y evita crear un diccionario por instancia.",
     },
     {
@@ -1987,7 +1987,7 @@ CHALLENGES = [
             "Permite herencia múltiple sin MRO.",
         ],
         "answer_index": 1,
-        "hint": "Si intentas asignar un atributo fuera de <code>__slots__</code>, obtendrás <code>AttributeError</code>.",
+        "hint": "Piensa qué estructura interna deja de crearse por instancia cuando fijas de antemano los nombres de atributos permitidos y qué ocurre si intentas añadir uno nuevo.",
         "explanation": "<code>__slots__</code> optimiza memoria en clases con miles o millones de instancias pequeñas.",
     },
     {
@@ -2021,7 +2021,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_cuenta_regresiva,
-        "hint": "Cuando <code>self.actual &lt;= 0</code> lanza <code>raise StopIteration</code>; si no, guarda el valor, decrementa y devuélvelo.",
+        "hint": "Un iterador devuelve un valor en cada llamada a su método de avance, actualiza su estado interno y señaliza el fin de la secuencia lanzando la excepción de fin de iteración.",
         "explanation": "Cualquier objeto con <code>__iter__</code> y <code>__next__</code> funciona directamente en bucles <code>for</code> y <code>list()</code>.",
     },
     {
@@ -2050,7 +2050,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_multiplicador_call,
-        "hint": "Implementa <code>__call__(self, x)</code> para que la instancia pueda invocarse como <code>m(5)</code>.",
+        "hint": "Existe un método especial que permite invocar una instancia con paréntesis como si fuera una función; actualiza allí el contador antes de retornar el cálculo.",
         "explanation": "<code>__call__</code> combina objetos con estado junto a sintaxis de función.",
     },
     {
@@ -2067,7 +2067,7 @@ CHALLENGES = [
             "<code>__new__</code>, <code>__init__</code>, <code>__del__</code>",
         ],
         "answer_index": 1,
-        "hint": "Es el mecanismo interno sobre el que funcionan <code>@property</code>, <code>@classmethod</code> y los métodos.",
+        "hint": "Piensa en los tres métodos especiales asociados a leer, asignar y eliminar un atributo cuando una clase intercepta el acceso de otra.",
         "explanation": "Un descriptor intercepta la lectura, escritura o borrado de un atributo en una clase propietaria.",
     },
     {
@@ -2111,7 +2111,7 @@ CHALLENGES = [
             "        self.ataque = ataque\n"
         ),
         "test_fn": _test_descriptor_positivo,
-        "hint": "En <code>__set__</code> valida <code>if value &lt;= 0: raise ValueError(...)</code> y guarda con <code>setattr(instance, self.attr, value)</code>.",
+        "hint": "En el método de asignación del descriptor, valida primero la restricción numérica lanzando la excepción adecuada y guarda el valor en el atributo interno de la instancia con <code>setattr</code>.",
         "explanation": "Los descriptores reutilizan reglas de validación en cualquier atributo de múltiples clases.",
     },
     {
@@ -2145,7 +2145,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_zona_entrenamiento,
-        "hint": "<code>__enter__</code> debe devolver <code>self</code> y <code>__exit__</code> garantizar <code>self.activo = False</code>.",
+        "hint": "Un gestor de contexto activa el recurso devolviendo la propia instancia al entrar y garantiza restablecer el estado inactivo al salir del bloque.",
         "explanation": "Los gestores de contexto aseguran adquisición y liberación determinista de recursos o estados.",
     },
     {
@@ -2173,7 +2173,7 @@ CHALLENGES = [
             "        return cls._instancia\n"
         ),
         "test_fn": _test_singleton,
-        "hint": "Reserva la única instancia la primera vez llamando a <code>super().__new__(cls)</code>.",
+        "hint": "Sobrescribe el método encargado de crear físicamente el objeto para instanciarlo desde la clase base solo la primera vez y reutilizar esa referencia en llamadas posteriores.",
         "explanation": "<code>__new__</code> controla la creación física de la instancia antes de <code>__init__</code>.",
     },
     {
@@ -2190,7 +2190,7 @@ CHALLENGES = [
             "<code>__init__</code> puede reemplazar el objeto retornado por otro tipo distinto.",
         ],
         "answer_index": 0,
-        "hint": "Para personalizar tipos inmutables como <code>str</code> o <code>tuple</code> o implementar Singleton, necesitas <code>__new__</code>.",
+        "hint": "Distingue qué método recibe la clase para construir físicamente el objeto y cuál recibe la instancia ya creada únicamente para inicializar su estado.",
         "explanation": "<code>__new__</code> es el constructor real (fábrica de la instancia) y <code>__init__</code> su inicializador.",
     },
     {
@@ -2217,7 +2217,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_factory,
-        "hint": "Puedes mapear tipos en un diccionario <code>{'fuego': TipoFuego, 'agua': TipoAgua}</code> o usar condicionales lanzando <code>ValueError</code>.",
+        "hint": "El método fábrica selecciona qué clase instanciar según el identificador recibido (con condicionales o un mapa de tipos) y lanza un error si el valor no es reconocido.",
         "explanation": "El patrón Factory desacopla la lógica de instanciación del código que consume los objetos.",
     },
     {
@@ -2254,7 +2254,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_strategy,
-        "hint": "<code>Combate.atacar(base)</code> simplemente llama a <code>self.estrategia.calcular(base)</code>.",
+        "hint": "El contexto no debe implementar la fórmula de daño directamente, sino delegar el cálculo en el objeto estrategia almacenado en su atributo.",
         "explanation": "Strategy permite cambiar algoritmos dinámicamente en tiempo de ejecución intercambiando objetos estrategia.",
     },
     {
@@ -2271,7 +2271,7 @@ CHALLENGES = [
             "Ninguna clase puede implementar más de dos métodos.",
         ],
         "answer_index": 1,
-        "hint": "Si una subclase rompe el contrato esperado por quienes usan la clase padre, viola LSP.",
+        "hint": "Piensa qué debe garantizar una subclase respecto al contrato de su clase padre para que el código cliente siga funcionando sin fallos al intercambiarlas.",
         "explanation": "Respetar LSP asegura polimorfismo seguro sin sorpresas en tiempo de ejecución.",
     },
     {
@@ -2302,7 +2302,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_observer,
-        "hint": "En <code>emitir</code> recorre <code>self.suscriptores</code> y ejecuta <code>cb(dato)</code>.",
+        "hint": "Mantén una lista de funciones suscritas y, al emitir un evento, recórrela invocando cada función registrada con el dato recibido.",
         "explanation": "El patrón Observer notifica cambios a múltiples escuchadores desacoplados.",
     },
 ]

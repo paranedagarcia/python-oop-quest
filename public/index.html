@@ -10,7 +10,7 @@
         localStorage.getItem("pyoop_color_scheme") ?? "light dark";
     } catch {}
   </script>
-  <title>PyMon OOP Quest — Aprende POO en Python 3 jugando</title>
+  <title>PyMon OOP Quest — Aprende POO en Python</title>
 
   <!-- PyScript 2026.7.3 (CDN oficial, biblioteca estándar sin paquetes pesados) -->
   <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
@@ -19,6 +19,44 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Ir al contenido principal</a>
+
+  <!-- Diálogo splash de carga inicial -->
+  <dialog id="splash-dialog" class="splash-dialog" closedby="none" aria-labelledby="splash-dialog-title" aria-describedby="splash-status-text">
+    <img
+      src="/assets/oop-banner.jpg"
+      alt="Mapa ilustrado de PyMon OOP Quest con tres regiones: Entrenador Novato, Líder de Gimnasio y Campeón POO"
+      width="520"
+      height="292"
+      fetchpriority="high"
+      class="splash-banner-img"
+    />
+    <div class="splash-body">
+      <h1 id="splash-dialog-title" class="splash-title">PyMon OOP Quest</h1>
+      <div class="splash-status-row" role="status" aria-live="polite">
+        <span class="splash-spinner" aria-hidden="true"></span>
+        <span id="splash-status-text">Cargando librerías...</span>
+      </div>
+      <p id="splash-detail-text" class="splash-hint">Inicializando PyScript, intérprete Python y objetos del juego.</p>
+      <progress id="splash-progress" class="splash-progress" aria-label="Progreso de carga de librerías y entorno Python"></progress>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      window.__splashReady = false;
+      window.__pageLoadedPromise =
+        document.readyState === "complete"
+          ? Promise.resolve()
+          : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+      const splash = document.getElementById("splash-dialog");
+      if (!splash) return;
+      splash.addEventListener("cancel", (e) => {
+        if (!window.__splashReady) e.preventDefault();
+      });
+      if (!splash.open && typeof splash.showModal === "function") {
+        splash.showModal();
+      }
+    })();
+  </script>
 
   <header class="site-header">
     <div class="header-inner">
@@ -32,7 +70,7 @@
           </svg>
         </div>
         <div>
-          <p class="brand-title"><strong>PyMon OOP Quest</strong></p>
+          <p class="brand-title"><strong>PyMon OOP Quest</strong> v1.0</p>
           <p class="brand-subtitle">Aventura de Programación Orientada a Objetos en Python 3</p>
         </div>
       </div>
@@ -114,9 +152,9 @@
     </div>
   </header>
 
-  <section id="loading-banner" class="loading-overlay" aria-label="Estado de inicialización">
+  <section id="loading-banner" class="loading-overlay" aria-label="Estado de inicialización" hidden>
     <div class="loading-progress-wrap">
-      <strong id="loading-title">Cargando Liga PyMon OOP en tu navegador ...</strong>
+      <strong id="loading-title">Cargando Liga PyMon en tu navegador ...</strong>
       <span id="loading-detail" class="field-hint">Tus clases y objetos se ejecutan localmente mientras el ranking se sincroniza en tiempo real.</span>
       <progress id="loading-progress" aria-label="Progreso de carga del entorno Python"></progress>
     </div>
@@ -359,6 +397,14 @@
         Únete a PyMon OOP Quest
       </h1>
     </div>
+    <img
+      src="/assets/oop-banner.jpg"
+      alt="Mapa ilustrado de PyMon OOP Quest con tres regiones: Entrenador Novato, Líder de Gimnasio y Campeón POO"
+      width="520"
+      height="292"
+      fetchpriority="high"
+      class="splash-banner-img"
+    />
     <form id="player-form" class="dialog-body" novalidate>
       <div class="dialog-hero">
         <img
@@ -726,7 +772,10 @@
       const securityStatusText = document.getElementById("security-status-text");
       const timerPill = document.getElementById("timer-pill");
       const timerText = document.getElementById("timer-text");
+      const splashDialog = document.getElementById("splash-dialog");
       const loadingBanner = document.getElementById("loading-banner");
+      const loadingTitle = document.getElementById("loading-title");
+      const loadingDetail = document.getElementById("loading-detail");
       const mainContent = document.getElementById("main-content");
 
       const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -1692,6 +1741,13 @@
         }
       }
 
+      async function closeSplashDialog() {
+        window.__splashReady = true;
+        if (splashDialog?.open) {
+          await closeTopLayer(splashDialog);
+        }
+      }
+
       // Callback llamado desde Python cuando PyScript está listo
       window.__onPyReady = async (infoJson) => {
         try {
@@ -1712,6 +1768,9 @@
           loadingBanner.hidden = true;
           btnHistory.disabled = false;
           btnSwitchPlayer.disabled = false;
+
+          await (window.__pageLoadedPromise ?? Promise.resolve());
+          await closeSplashDialog();
 
           const savedRef = loadActiveSessionRef();
           let restored = false;
@@ -1788,6 +1847,10 @@
         } catch (err) {
           runtimePill.classList.add("error");
           runtimeStatusText.textContent = "Error al inicializar";
+          if (loadingTitle) loadingTitle.textContent = "No se pudo completar la inicialización";
+          if (loadingDetail) loadingDetail.textContent = err?.message || "Recarga la página e intenta nuevamente.";
+          loadingBanner.hidden = false;
+          await closeSplashDialog();
           console.error(err);
         }
       };
