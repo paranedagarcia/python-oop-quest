@@ -135,6 +135,11 @@
       transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
     }
 
+    .btn-icon {
+      min-inline-size: 44px;
+      padding: 0.55rem;
+    }
+
     .btn:hover:not(:disabled) {
       background: var(--surface-alt);
     }
@@ -1185,7 +1190,7 @@
 
     .cheatsheet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 0.85rem;
     }
 

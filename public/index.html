@@ -80,6 +80,21 @@
           </svg>
           Guía
         </button>
+        <button
+          type="button"
+          id="btn-instrucciones"
+          class="btn btn-icon"
+          command="show-modal"
+          commandfor="instructions-dialog"
+          aria-label="Instrucciones del juego"
+          title="Instrucciones del juego"
+        >
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </button>
         <button type="button" id="btn-history" class="btn" disabled>
           <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <ellipse cx="12" cy="5" rx="9" ry="3"/>
@@ -445,7 +460,7 @@
         <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
         </svg>
-        Guía rápida de POO en Python 3
+        Guía rápida de POO en Python
       </h1>
       <button type="button" class="btn" command="close" commandfor="cheatsheet-dialog" aria-label="Cerrar guía">Cerrar</button>
     </div>
@@ -481,6 +496,54 @@
             <li><code>__slots__</code>, iteradores <code>__iter__</code>/<code>__next__</code>, <code>__call__</code></li>
             <li>Descriptores (<code>__get__</code>, <code>__set__</code>), <code>__enter__</code>/<code>__exit__</code>, <code>__new__</code></li>
             <li>Patrones: Singleton, Factory, Strategy, Observer (LSP)</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Instrucciones de uso del juego -->
+  <dialog id="instructions-dialog" closedby="any" aria-labelledby="instructions-dialog-title">
+    <div class="dialog-head">
+      <h1 id="instructions-dialog-title">
+        <svg class="icon-md" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <path d="M12 17h.01"/>
+        </svg>
+        Instrucciones del juego
+      </h1>
+      <button type="button" class="btn" command="close" commandfor="instructions-dialog" aria-label="Cerrar instrucciones">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <div class="cheatsheet-grid">
+        <section class="cheat-block">
+          <h2>1. Cómo jugar y avanzar</h2>
+          <ul>
+            <li>Registra tu nombre para iniciar tu sesión en <strong>PyMon OOP Quest</strong>.</li>
+            <li>El juego tiene 3 niveles con 20 retos cada uno (meta: <strong>1000 pts</strong> por nivel).</li>
+            <li>Responde preguntas de opción múltiple o escribe código Python POO y pulsa <strong>Comprobar respuesta</strong> (atajo: <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).</li>
+            <li>Puedes usar <strong>Siguiente reto</strong> en cualquier momento, incluso sin responder correctamente, pero <strong>no podrás volver a un reto ya visto</strong>.</li>
+          </ul>
+        </section>
+        <section class="cheat-block">
+          <h2>2. Puntajes, pistas y nota</h2>
+          <ul>
+            <li>Opción múltiple correcta: <strong>+50 pts</strong>.</li>
+            <li>Reto de código Python POO correcto: <strong>+100 pts</strong>.</li>
+            <li>Respuesta incorrecta: <strong>−25 pts</strong> (puntaje mínimo 0 por nivel).</li>
+            <li>Pista: <strong>−35 pts</strong> (máximo una por reto).</li>
+            <li>Si logras una <strong>racha de 5 aciertos seguidos sin pistas</strong> recibirás una celebración especial; pedir pista o saltar un reto reinicia la racha.</li>
+            <li>Tu puntaje se convierte automáticamente a <strong>nota chilena (1.0 a 7.0)</strong> en el ranking.</li>
+          </ul>
+        </section>
+        <section class="cheat-block">
+          <h2>3. Tiempo, cierre y modo seguro</h2>
+          <ul>
+            <li>El temporizador de la parte superior del ranking descuenta el tiempo restante; al llegar a <code>00:00</code> guarda tu puntaje y nota y cierra la sesión.</li>
+            <li>Usa <strong>Terminar el Juego</strong> si deseas finalizar antes: pedirá confirmación y guardará tus resultados.</li>
+            <li>Durante la partida se exige pantalla completa y se bloquean copias/pegados y el cambio de pestañas o ventanas.</li>
+            <li>Si existen sesiones con el mismo nombre de usuario, el ranking muestra solo la más reciente según fecha y hora.</li>
           </ul>
         </section>
       </div>
@@ -722,6 +785,7 @@
       const btnCelebrationContinue = document.getElementById("btn-celebration-continue");
 
       const cheatsheetDialog = document.getElementById("cheatsheet-dialog");
+      const instructionsDialog = document.getElementById("instructions-dialog");
       const finishGameDialog = document.getElementById("finish-game-dialog");
       const finishDialogStats = document.getElementById("finish-dialog-stats");
       const btnCancelFinish = document.getElementById("btn-cancel-finish");
@@ -861,7 +925,7 @@
         releaseKeyboardLock();
         mainContent.inert = false;
         mainContent.classList.remove("exam-locked");
-        for (const dlg of [lockdownDialog, finishGameDialog, cheatsheetDialog, historyDialog]) {
+        for (const dlg of [lockdownDialog, finishGameDialog, cheatsheetDialog, instructionsDialog, historyDialog]) {
           if (dlg && dlg.open) dlg.close();
         }
         try {
@@ -1072,7 +1136,7 @@
         lockdownReason.textContent = reasonText;
         updateSecurityPill("error", `Bloqueado · ${securityViolations} ${securityViolations === 1 ? "salida" : "salidas"}`);
 
-        for (const dlg of [cheatsheetDialog, historyDialog, finishGameDialog, playerDialog]) {
+        for (const dlg of [cheatsheetDialog, instructionsDialog, historyDialog, finishGameDialog, playerDialog]) {
           if (dlg && dlg.open) dlg.close();
         }
         if (!lockdownDialog.open) {
