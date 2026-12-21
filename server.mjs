@@ -15,7 +15,7 @@ const parsedGradeMax = Number(process.env.GRADE_MAX_SCORE);
 const GRADE_MAX_SCORE = Number.isFinite(parsedGradeMax) && parsedGradeMax > 0 ? parsedGradeMax : 2000;
 const parsedExigencia = Number(process.env.GRADE_EXIGENCIA);
 const GRADE_EXIGENCIA =
-  Number.isFinite(parsedExigencia) && parsedExigencia > 0 && parsedExigencia < 1 ? parsedExigencia : 0.6;
+  Number.isFinite(parsedExigencia) && parsedExigencia > 0 && parsedExigencia < 1 ? parsedExigencia : 0.5;
 
 const DEFAULT_GAME_DURATION_MINUTES = 60;
 
